@@ -178,6 +178,9 @@ public final class BeingTowardDeath {
                                     .saturationModifier(0.3F)
                                     .alwaysEdible()
                                     .build())));
+    /** 引导书：右键打开简要介绍物品与流程的书。 */
+    public static final DeferredItem<GuideBookItem> GUIDE_BOOK =
+            ITEMS.registerItem("guide_book", GuideBookItem::new);
     public static final DeferredRegister<MobEffect> EFFECTS =
             DeferredRegister.create(Registries.MOB_EFFECT, MOD_ID);
     public static final DeferredRegister<SoundEvent> SOUNDS =
@@ -464,6 +467,7 @@ public final class BeingTowardDeath {
                         output.accept(PURE_FLOWER.get());
                         output.accept(BLOOD_FLOWER.get());
                         output.accept(SPIDER_LILY_ITEM.get());
+                        output.accept(GUIDE_BOOK.get());
                         output.accept(YoumingArmor.YOUMING_HELMET.get());
                         output.accept(YoumingArmor.YOUMING_CHESTPLATE.get());
                         output.accept(YoumingArmor.YOUMING_LEGGINGS.get());
@@ -671,6 +675,7 @@ public final class BeingTowardDeath {
         tryDropCrystal(event.getEntity(), event.getSource());
         tryDropEssence(event.getEntity(), event.getSource());
         tryDropDragonHeart(event);
+        EliteMonster.onDeath(event.getEntity());
     }
 
     /** 白玫瑰 / 红玫瑰的击杀成长。 */

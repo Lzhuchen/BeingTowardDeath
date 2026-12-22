@@ -318,5 +318,14 @@
   "tooltip.beingtowarddeath.youming_armor.set_reflect": "Set: reflects %s damage to the attacker and hostile mobs within %s blocks",
   "tooltip.beingtowarddeath.youming_armor.drop": "Death drop: floats at the death spot and glows",
   "message.beingtowarddeath.youming_armor.void_hint": "Sneak to leave the void",
-  "message.beingtowarddeath.youming_armor.void_rescue": "The Youming armor returned you to spawn"
+  "message.beingtowarddeath.youming_armor.void_rescue": "The Youming armor returned you to spawn",
+  "item.beingtowarddeath.guide_book": "Being Toward Death · Guide Book",
+  "book.beingtowarddeath.guide.page1": "Being Toward Death\n\nSeeking hope between death and rebirth.\n\nThis book briefly introduces the mod's core items and progression.",
+  "book.beingtowarddeath.guide.page2": "Death Records\n\nEvery death is recorded and turns into power against death: stacking damage reduction and a second chance.\n\nThe Eye of Death shows your records.",
+  "book.beingtowarddeath.guide.page3": "Charms and Trinkets\n\nRing of Defiance: the key to Youming Temple.\n\nPaper Rose, White Rose, Red Rose, Pure Flower and Blood Flower each grant unique bonuses.",
+  "book.beingtowarddeath.guide.page4": "Crystals and Vigor\n\nCreatures with Vigor drop a matching crystal on death, based on the cause of death.\n\nCrystals are used for crafting and upgrades.",
+  "book.beingtowarddeath.guide.page5": "Elite Monsters\n\nElites are immune to specific damage, take reduced damage and unleash special attacks.\n\nDefeating one drops the crystal matching its main immunity.",
+  "book.beingtowarddeath.guide.page6": "Youming Temple\n\nWear the Ring of Defiance and right-click a tombstone to enter the eternal-night temple.\n\nFace Youming Lord on the platform and defeat it for Youming Ingots.",
+  "book.beingtowarddeath.guide.page7": "Nether Riverbank\n\nA dim overworld biome along rivers: weak-water streams, soul sand and soil banks, ponds, spider lilies and ancient huai trees.\n\nTombstones generate here too.",
+  "book.beingtowarddeath.guide.page8": "Youming Armor\n\nUpgrade diamond armor with a Spider Lily and Youming Ingots at a Smithing Table.\n\nUnbreakable, void-proof hovering, damage reduction, and a set reflect effect."
 }

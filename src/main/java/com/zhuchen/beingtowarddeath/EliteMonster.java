@@ -461,6 +461,36 @@ public final class EliteMonster {
         };
     }
 
+    /** 主免疫类型 → 死亡时掉落的对应结晶。 */
+    public static Item crystalFor(ShieldType type) {
+        return switch (type) {
+            case ORANGE -> BeingTowardDeath.EXPLOSION_CRYSTAL.get();
+            case DARK_BLUE -> BeingTowardDeath.TIDE_CRYSTAL.get();
+            case WHITE -> BeingTowardDeath.PIERCING_CRYSTAL.get();
+            case BLACK -> BeingTowardDeath.WITHER_CRYSTAL.get();
+            case RED -> BeingTowardDeath.FLAME_CRYSTAL.get();
+            case MAGENTA -> BeingTowardDeath.MAGIC_CRYSTAL.get();
+            case LIGHT_BLUE -> BeingTowardDeath.FROST_CRYSTAL.get();
+            case PURPLE -> BeingTowardDeath.VOID_CRYSTAL.get();
+            case PINK -> BeingTowardDeath.GRAVITY_CRYSTAL.get();
+            case BROWN -> BeingTowardDeath.HUNGER_CRYSTAL.get();
+            case YELLOW -> BeingTowardDeath.THUNDER_CRYSTAL.get();
+            case GRAY -> BeingTowardDeath.MAGIC_CRYSTAL.get();
+        };
+    }
+
+    /** 精英怪死亡时掉落主免疫类型对应的结晶。 */
+    public static void onDeath(LivingEntity entity) {
+        if (!(entity instanceof Mob mob) || !(entity.level() instanceof ServerLevel level)) {
+            return;
+        }
+        Data data = read(mob);
+        if (data == null) {
+            return;
+        }
+        mob.spawnAtLocation(level, new ItemStack(crystalFor(data.primary())));
+    }
+
     /** 按所有免疫类型持续散发粒子。 */
     public static void tick(Mob mob) {
         if (!(mob.level() instanceof ServerLevel level) || mob.tickCount % PARTICLE_INTERVAL != 0) {
