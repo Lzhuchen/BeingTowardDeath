@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "beingtowarddeath:spider_lily",
+  "base": "minecraft:diamond_chestplate",
+  "addition": "beingtowarddeath:eclipse_ore",
+  "result": {
+    "id": "beingtowarddeath:youming_chestplate"
+  }
+}

@@ -307,5 +307,9 @@
   "tooltip.beingtowarddeath.hold_shift": "Hold Shift for details",
   "tooltip.beingtowarddeath.pure_sword.repair": "While the Pure Flower is worn: automatically consumes its stored purification to repair Pure Swords in your inventory (%s purification per durability)",
   "tooltip.beingtowarddeath.blood_scythe.repair": "While the Blood Flower is worn: automatically consumes its stored Blood to restore Blood Scythes in your inventory (%s Blood per durability)",
-  "biome.beingtowarddeath.nether_riverbank": "Nether Riverbank"
+  "biome.beingtowarddeath.nether_riverbank": "Nether Riverbank",
+  "item.beingtowarddeath.youming_helmet": "Youming Helmet",
+  "item.beingtowarddeath.youming_chestplate": "Youming Chestplate",
+  "item.beingtowarddeath.youming_leggings": "Youming Leggings",
+  "item.beingtowarddeath.youming_boots": "Youming Boots"
 }

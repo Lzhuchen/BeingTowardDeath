@@ -464,6 +464,10 @@ public final class BeingTowardDeath {
                         output.accept(PURE_FLOWER.get());
                         output.accept(BLOOD_FLOWER.get());
                         output.accept(SPIDER_LILY_ITEM.get());
+                        output.accept(YoumingArmor.YOUMING_HELMET.get());
+                        output.accept(YoumingArmor.YOUMING_CHESTPLATE.get());
+                        output.accept(YoumingArmor.YOUMING_LEGGINGS.get());
+                        output.accept(YoumingArmor.YOUMING_BOOTS.get());
                         output.accept(HuaiWood.HUAI_LOG_ITEM.get());
                         output.accept(HuaiWood.HUAI_LEAVES_ITEM.get());
                         output.accept(HuaiWood.HUAI_WOOD_ITEM.get());
@@ -521,6 +525,7 @@ public final class BeingTowardDeath {
 
     public BeingTowardDeath(IEventBus modBus) {
         HuaiWood.bootstrap();
+        YoumingArmor.bootstrap();
         ENTITIES.register(modBus);
         FLUID_TYPES.register(modBus);
         FLUIDS.register(modBus);
@@ -557,6 +562,8 @@ public final class BeingTowardDeath {
         modBus.addListener(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent.class,
                 event -> event.enqueueWork(NetherRiverbankRegion::register));
         NeoForge.EVENT_BUS.register(this);
+        NeoForge.EVENT_BUS.addListener(YoumingArmor::onIncomingDamage);
+        NeoForge.EVENT_BUS.addListener(YoumingArmor::onPlayerTick);
         YouMingTemple.register();
     }
 

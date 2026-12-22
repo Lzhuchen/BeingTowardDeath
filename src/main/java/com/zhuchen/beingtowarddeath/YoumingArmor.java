@@ -1,0 +1,148 @@
+package com.zhuchen.beingtowarddeath;
+
+import java.util.Map;
+
+import com.google.common.collect.Maps;
+
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.Unit;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.registries.DeferredItem;
+
+/**
+ * 幽冥锭材质的盔甲套装（头盔、胸甲、护腿、靴子）。
+ *
+ * <p>属性：护甲点数为头盔 4 / 胸甲 9 / 护腿 6 / 靴子 3，整套合计 22，比下界合金整套多 2；
+ * 盔甲韧性 3.0、击退抗性 0.1、附魔能力 15、耐久倍率 37，其余与下界合金一致。
+ *
+ * <p>特殊效果：
+ * <ul>
+ *   <li>不可破坏（{@code minecraft:unbreakable} 组件）且抗火，不会被任何伤害损耗；</li>
+ *   <li>穿戴整套时不会掉入虚空：{@code out_of_world} 伤害被取消，且位于世界最低建筑
+ *       （基岩层）下方一格时停住并悬浮；</li>
+ *   <li>受伤时每件盔甲提供 1 点固有减伤与 5% 比例减伤（无视伤害类型，可配置）。</li>
+ * </ul>
+ *
+ * <p>获取：钻石套以彼岸花为模板、幽冥锭（{@code beingtowarddeath:eclipse_ore}）为材料，
+ * 在锻造台升级。
+ */
+public final class YoumingArmor {
+    private YoumingArmor() {
+    }
+
+    /** 强制初始化本类；须在注册表事件触发前调用。 */
+    public static void bootstrap() {
+    }
+
+    /** 幽冥盔甲的外观资源（{@code assets/beingtowarddeath/equipment/youming.json}）。 */
+    public static final ResourceKey<EquipmentAsset> EQUIPMENT_ASSET = ResourceKey.create(
+            EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(BeingTowardDeath.MOD_ID, "youming"));
+    /** 幽冥盔甲的修复材料：幽冥锭。 */
+    public static final TagKey<Item> REPAIR_INGREDIENT = TagKey.create(
+            Registries.ITEM, Identifier.fromNamespaceAndPath(BeingTowardDeath.MOD_ID, "repairs_youming_armor"));
+
+    /** 与下界合金相同的其余属性，仅护甲点数整体多 2。 */
+    public static final ArmorMaterial MATERIAL = new ArmorMaterial(
+            37,
+            Maps.newEnumMap(Map.of(
+                    ArmorType.BOOTS, 3,
+                    ArmorType.LEGGINGS, 6,
+                    ArmorType.CHESTPLATE, 9,
+                    ArmorType.HELMET, 4)),
+            15,
+            SoundEvents.ARMOR_EQUIP_NETHERITE,
+            3.0F,
+            0.1F,
+            REPAIR_INGREDIENT,
+            EQUIPMENT_ASSET);
+
+    public static final DeferredItem<Item> YOUMING_HELMET =
+            BeingTowardDeath.ITEMS.registerItem("youming_helmet",
+                    properties -> armor(properties, ArmorType.HELMET));
+    public static final DeferredItem<Item> YOUMING_CHESTPLATE =
+            BeingTowardDeath.ITEMS.registerItem("youming_chestplate",
+                    properties -> armor(properties, ArmorType.CHESTPLATE));
+    public static final DeferredItem<Item> YOUMING_LEGGINGS =
+            BeingTowardDeath.ITEMS.registerItem("youming_leggings",
+                    properties -> armor(properties, ArmorType.LEGGINGS));
+    public static final DeferredItem<Item> YOUMING_BOOTS =
+            BeingTowardDeath.ITEMS.registerItem("youming_boots",
+                    properties -> armor(properties, ArmorType.BOOTS));
+
+    private static Item armor(Item.Properties properties, ArmorType type) {
+        return new Item(properties
+                .humanoidArmor(MATERIAL, type)
+                .component(DataComponents.UNBREAKABLE, Unit.INSTANCE)
+                .fireResistant());
+    }
+
+    /** 已穿戴的幽冥盔甲件数（0～4）。 */
+    public static int wornPieces(LivingEntity entity) {
+        int pieces = 0;
+        for (EquipmentSlot slot : new EquipmentSlot[]{
+                EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+            ItemStack stack = entity.getItemBySlot(slot);
+            if (stack.is(YOUMING_HELMET.get()) || stack.is(YOUMING_CHESTPLATE.get())
+                    || stack.is(YOUMING_LEGGINGS.get()) || stack.is(YOUMING_BOOTS.get())) {
+                pieces++;
+            }
+        }
+        return pieces;
+    }
+
+    /** 受伤时：整套免疫虚空；每件提供固定减伤与比例减伤（无视伤害类型）。 */
+    public static void onIncomingDamage(LivingIncomingDamageEvent event) {
+        if (!(event.getEntity() instanceof Player player)) {
+            return;
+        }
+        int pieces = wornPieces(player);
+        if (pieces <= 0) {
+            return;
+        }
+        if (pieces >= 4 && event.getSource().is(DamageTypes.FELL_OUT_OF_WORLD)) {
+            event.setCanceled(true);
+            return;
+        }
+        float amount = event.getAmount();
+        if (amount <= 0.0F) {
+            return;
+        }
+        double flat = Math.max(0.0D, BossConfig.YOUMING_ARMOR_FLAT_REDUCTION) * pieces;
+        double proportional = Math.min(0.95D,
+                Math.max(0.0D, BossConfig.YOUMING_ARMOR_PROPORTIONAL_REDUCTION) * pieces);
+        event.setAmount((float) Math.max(0.0D, (amount - flat) * (1.0D - proportional)));
+    }
+
+    /** 整套幽冥盔甲：不会掉入虚空，停在世界最低建筑下方一格并悬浮。 */
+    public static void onPlayerTick(PlayerTickEvent.Post event) {
+        Player player = event.getEntity();
+        if (player.level().isClientSide() || player.isSpectator() || player.getAbilities().flying) {
+            return;
+        }
+        if (wornPieces(player) < 4) {
+            return;
+        }
+        double floorY = player.level().getMinY() - 1.0D;
+        if (player.getY() < floorY) {
+            player.setPos(player.getX(), floorY, player.getZ());
+            player.setDeltaMovement(0.0D, 0.0D, 0.0D);
+            player.fallDistance = 0.0F;
+        }
+    }
+}

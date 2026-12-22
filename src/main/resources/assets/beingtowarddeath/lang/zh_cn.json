@@ -307,5 +307,9 @@
   "tooltip.beingtowarddeath.hold_shift": "按住 Shift 查看详情",
   "tooltip.beingtowarddeath.pure_sword.repair": "佩戴纯洁之花时：自动消耗其储存的净化值修复背包中纯洁之剑的耐久（每点耐久 %s 净化值）",
   "tooltip.beingtowarddeath.blood_scythe.repair": "佩戴染血之花时：自动消耗其储存的鲜血值回复背包中染血之镰的耐久（每点耐久 %s 鲜血值）",
-  "biome.beingtowarddeath.nether_riverbank": "幽冥河滩"
+  "biome.beingtowarddeath.nether_riverbank": "幽冥河滩",
+  "item.beingtowarddeath.youming_helmet": "幽冥头盔",
+  "item.beingtowarddeath.youming_chestplate": "幽冥胸甲",
+  "item.beingtowarddeath.youming_leggings": "幽冥护腿",
+  "item.beingtowarddeath.youming_boots": "幽冥靴子"
 }

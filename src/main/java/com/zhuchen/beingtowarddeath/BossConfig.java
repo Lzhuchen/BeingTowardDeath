@@ -526,4 +526,8 @@ public final class BossConfig {
     public static volatile int NETHER_RIVERBANK_POND_EDGE_WIDTH = 2;
     /** 水潭生成前允许的地形高差上限（格）。 */
     public static volatile int NETHER_RIVERBANK_POND_MAX_SLOPE = 3;
+    /** 幽冥盔甲：每件提供的固定减伤（点）。 */
+    public static volatile double YOUMING_ARMOR_FLAT_REDUCTION = 1.0D;
+    /** 幽冥盔甲：每件提供的比例减伤（0.05 = 5%）。 */
+    public static volatile double YOUMING_ARMOR_PROPORTIONAL_REDUCTION = 0.05D;
 }

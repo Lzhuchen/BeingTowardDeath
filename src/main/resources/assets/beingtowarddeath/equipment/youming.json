@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "beingtowarddeath:youming"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "beingtowarddeath:youming"
+      }
+    ]
+  }
+}

@@ -1031,6 +1031,14 @@ public final class BossConfigFile {
             final ModConfigSpec.ConfigValue<Integer> nether_riverbank_pond_max_slope_value = builder.defineInRange("nether_riverbank_pond_max_slope", BossConfig.NETHER_RIVERBANK_POND_MAX_SLOPE, 0, 64);
             APPLY.add(() -> BossConfig.NETHER_RIVERBANK_POND_MAX_SLOPE = nether_riverbank_pond_max_slope_value.get());
         }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_armor_flat_reduction_value = builder.defineInRange("youming_armor_flat_reduction", BossConfig.YOUMING_ARMOR_FLAT_REDUCTION, 0.0D, 20.0D);
+            APPLY.add(() -> BossConfig.YOUMING_ARMOR_FLAT_REDUCTION = youming_armor_flat_reduction_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_armor_proportional_reduction_value = builder.defineInRange("youming_armor_proportional_reduction", BossConfig.YOUMING_ARMOR_PROPORTIONAL_REDUCTION, 0.0D, 1.0D);
+            APPLY.add(() -> BossConfig.YOUMING_ARMOR_PROPORTIONAL_REDUCTION = youming_armor_proportional_reduction_value.get());
+        }
         return builder.build();
     }
 
