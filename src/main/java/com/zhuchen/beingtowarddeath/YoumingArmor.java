@@ -1,5 +1,7 @@
 package com.zhuchen.beingtowarddeath;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 import com.google.common.collect.Maps;
@@ -8,12 +10,19 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.Unit;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -21,6 +30,10 @@ import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -36,7 +49,10 @@ import net.neoforged.neoforge.registries.DeferredItem;
  *   <li>不可破坏（{@code minecraft:unbreakable} 组件）且抗火，不会被任何伤害损耗；</li>
  *   <li>穿戴整套时不会掉入虚空：{@code out_of_world} 伤害被取消，且位于世界最低建筑
  *       （基岩层）下方一格时停住并悬浮；</li>
- *   <li>受伤时每件盔甲提供 1 点固有减伤与 5% 比例减伤（无视伤害类型，可配置）。</li>
+ *   <li>受伤时每件盔甲提供 1 点固有减伤与 5% 比例减伤（无视伤害类型，可配置）；</li>
+ *   <li>套装反伤：整套时受到伤害后，把实际损失生命的 50% 以随机伤害类型反弹给
+ *       攻击者与周围敌对生物（比例与半径可配置）；</li>
+ *   <li>死亡掉落：四件套掉落后悬浮在死亡地点、发光且不会自行消失。</li>
  * </ul>
  *
  * <p>获取：钻石套以彼岸花为模板、幽冥锭（{@code beingtowarddeath:eclipse_ore}）为材料，
@@ -85,6 +101,23 @@ public final class YoumingArmor {
             BeingTowardDeath.ITEMS.registerItem("youming_boots",
                     properties -> armor(properties, ArmorType.BOOTS));
 
+    /** 套装反伤可用的随机伤害类型（均为原版类型）。 */
+    private static final List<ResourceKey<DamageType>> REFLECT_TYPES = List.of(
+            DamageTypes.MAGIC,
+            DamageTypes.WITHER,
+            DamageTypes.DRAGON_BREATH,
+            DamageTypes.FREEZE,
+            DamageTypes.LIGHTNING_BOLT,
+            DamageTypes.FIREBALL,
+            DamageTypes.SONIC_BOOM,
+            DamageTypes.EXPLOSION,
+            DamageTypes.THORNS,
+            DamageTypes.INDIRECT_MAGIC,
+            DamageTypes.WIND_CHARGE,
+            DamageTypes.FIREWORKS);
+    /** 标记正在结算反伤，避免反伤伤害再次触发反伤。 */
+    private static final ThreadLocal<Boolean> REFLECTING = ThreadLocal.withInitial(() -> false);
+
     private static Item armor(Item.Properties properties, ArmorType type) {
         return new Item(properties
                 .humanoidArmor(MATERIAL, type)
@@ -92,14 +125,18 @@ public final class YoumingArmor {
                 .fireResistant());
     }
 
+    /** 该物品是否为幽冥盔甲四件套之一。 */
+    public static boolean isArmorPiece(ItemStack stack) {
+        return stack.is(YOUMING_HELMET.get()) || stack.is(YOUMING_CHESTPLATE.get())
+                || stack.is(YOUMING_LEGGINGS.get()) || stack.is(YOUMING_BOOTS.get());
+    }
+
     /** 已穿戴的幽冥盔甲件数（0～4）。 */
     public static int wornPieces(LivingEntity entity) {
         int pieces = 0;
         for (EquipmentSlot slot : new EquipmentSlot[]{
                 EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
-            ItemStack stack = entity.getItemBySlot(slot);
-            if (stack.is(YOUMING_HELMET.get()) || stack.is(YOUMING_CHESTPLATE.get())
-                    || stack.is(YOUMING_LEGGINGS.get()) || stack.is(YOUMING_BOOTS.get())) {
+            if (isArmorPiece(entity.getItemBySlot(slot))) {
                 pieces++;
             }
         }
@@ -143,6 +180,71 @@ public final class YoumingArmor {
             player.setPos(player.getX(), floorY, player.getZ());
             player.setDeltaMovement(0.0D, 0.0D, 0.0D);
             player.fallDistance = 0.0F;
+        }
+    }
+
+    /** 套装反伤：受到伤害后把实际损失生命的 50% 以随机伤害类型反弹给攻击者与周围敌对生物。 */
+    public static void onLivingDamage(LivingDamageEvent.Post event) {
+        if (!(event.getEntity() instanceof Player player) || wornPieces(player) < 4) {
+            return;
+        }
+        if (REFLECTING.get()) {
+            return;
+        }
+        float taken = event.getHealthDamage();
+        if (taken <= 0.0F) {
+            return;
+        }
+        double ratio = Mth.clamp(BossConfig.YOUMING_ARMOR_REFLECT_RATIO, 0.0D, 1.0D);
+        float reflected = (float) (taken * ratio);
+        if (reflected <= 0.0F || !(player.level() instanceof ServerLevel level)) {
+            return;
+        }
+
+        RandomSource random = player.getRandom();
+        ResourceKey<DamageType> type = REFLECT_TYPES.get(random.nextInt(REFLECT_TYPES.size()));
+        Entity attacker = event.getSource().getEntity();
+        DamageSource source = attacker != null
+                ? level.damageSources().source(type, attacker)
+                : level.damageSources().source(type);
+
+        List<LivingEntity> targets = new ArrayList<>();
+        if (attacker instanceof LivingEntity living && living != player && living.isAlive()) {
+            targets.add(living);
+        }
+        double radius = Math.max(0.0D, BossConfig.YOUMING_ARMOR_REFLECT_RADIUS);
+        if (radius > 0.0D) {
+            targets.addAll(level.getEntitiesOfClass(LivingEntity.class,
+                    player.getBoundingBox().inflate(radius),
+                    candidate -> candidate != player && candidate != attacker
+                            && candidate.isAlive() && candidate instanceof Enemy));
+        }
+        if (targets.isEmpty()) {
+            return;
+        }
+        REFLECTING.set(true);
+        try {
+            for (LivingEntity target : targets) {
+                target.hurtServer(level, source, reflected);
+            }
+        } finally {
+            REFLECTING.set(false);
+        }
+    }
+
+    /** 死亡掉落：幽冥盔甲不散开，而是悬浮在死亡地点、发光且不会自行消失。 */
+    public static void onLivingDrops(LivingDropsEvent event) {
+        if (!(event.getEntity() instanceof Player)) {
+            return;
+        }
+        for (ItemEntity drop : event.getDrops()) {
+            if (!isArmorPiece(drop.getItem())) {
+                continue;
+            }
+            drop.setNoGravity(true);
+            drop.setDeltaMovement(Vec3.ZERO);
+            drop.setGlowingTag(true);
+            drop.lifespan = Integer.MAX_VALUE;
         }
     }
 }

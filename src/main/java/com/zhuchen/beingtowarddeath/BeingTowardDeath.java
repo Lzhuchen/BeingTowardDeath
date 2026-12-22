@@ -564,6 +564,8 @@ public final class BeingTowardDeath {
         NeoForge.EVENT_BUS.register(this);
         NeoForge.EVENT_BUS.addListener(YoumingArmor::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(YoumingArmor::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(YoumingArmor::onLivingDamage);
+        NeoForge.EVENT_BUS.addListener(YoumingArmor::onLivingDrops);
         YouMingTemple.register();
     }
 

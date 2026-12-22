@@ -530,4 +530,8 @@ public final class BossConfig {
     public static volatile double YOUMING_ARMOR_FLAT_REDUCTION = 1.0D;
     /** 幽冥盔甲：每件提供的比例减伤（0.05 = 5%）。 */
     public static volatile double YOUMING_ARMOR_PROPORTIONAL_REDUCTION = 0.05D;
+    /** 幽冥盔甲：套装反伤比例（受到伤害的百分比）。 */
+    public static volatile double YOUMING_ARMOR_REFLECT_RATIO = 0.5D;
+    /** 幽冥盔甲：套装反伤波及的周围敌对生物半径（格）。 */
+    public static volatile double YOUMING_ARMOR_REFLECT_RADIUS = 8.0D;
 }

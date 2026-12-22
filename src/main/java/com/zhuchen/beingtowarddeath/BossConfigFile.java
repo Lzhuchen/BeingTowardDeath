@@ -1039,6 +1039,14 @@ public final class BossConfigFile {
             final ModConfigSpec.ConfigValue<Double> youming_armor_proportional_reduction_value = builder.defineInRange("youming_armor_proportional_reduction", BossConfig.YOUMING_ARMOR_PROPORTIONAL_REDUCTION, 0.0D, 1.0D);
             APPLY.add(() -> BossConfig.YOUMING_ARMOR_PROPORTIONAL_REDUCTION = youming_armor_proportional_reduction_value.get());
         }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_armor_reflect_ratio_value = builder.defineInRange("youming_armor_reflect_ratio", BossConfig.YOUMING_ARMOR_REFLECT_RATIO, 0.0D, 1.0D);
+            APPLY.add(() -> BossConfig.YOUMING_ARMOR_REFLECT_RATIO = youming_armor_reflect_ratio_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_armor_reflect_radius_value = builder.defineInRange("youming_armor_reflect_radius", BossConfig.YOUMING_ARMOR_REFLECT_RADIUS, 0.0D, 32.0D);
+            APPLY.add(() -> BossConfig.YOUMING_ARMOR_REFLECT_RADIUS = youming_armor_reflect_radius_value.get());
+        }
         return builder.build();
     }
 
