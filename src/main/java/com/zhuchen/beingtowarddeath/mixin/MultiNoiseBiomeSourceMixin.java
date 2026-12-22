@@ -34,16 +34,20 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class MultiNoiseBiomeSourceMixin {
     @Unique
     private Holder<Biome> beingtowarddeath$riverbankBiome;
+    /** 是否已完成查找：未命中同样缓存，避免在下界等无关维度每次采样都遍历 possibleBiomes()。 */
+    @Unique
+    private boolean beingtowarddeath$riverbankResolved;
 
     @Unique
     private Holder<Biome> beingtowarddeath$riverbankBiome() {
-        if (this.beingtowarddeath$riverbankBiome == null) {
+        if (!this.beingtowarddeath$riverbankResolved) {
             for (Holder<Biome> holder : ((BiomeSource) (Object) this).possibleBiomes()) {
                 if (NetherRiverbankBiome.is(holder)) {
                     this.beingtowarddeath$riverbankBiome = holder;
                     break;
                 }
             }
+            this.beingtowarddeath$riverbankResolved = true;
         }
         return this.beingtowarddeath$riverbankBiome;
     }
