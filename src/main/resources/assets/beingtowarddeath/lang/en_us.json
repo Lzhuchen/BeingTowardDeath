@@ -311,5 +311,10 @@
   "item.beingtowarddeath.youming_helmet": "Youming Helmet",
   "item.beingtowarddeath.youming_chestplate": "Youming Chestplate",
   "item.beingtowarddeath.youming_leggings": "Youming Leggings",
-  "item.beingtowarddeath.youming_boots": "Youming Boots"
+  "item.beingtowarddeath.youming_boots": "Youming Boots",
+  "tooltip.beingtowarddeath.youming_armor.base": "Unbreakable · Fire resistant: never damaged",
+  "tooltip.beingtowarddeath.youming_armor.reduction": "When hurt: -%s damage, -%s damage (per piece)",
+  "tooltip.beingtowarddeath.youming_armor.set_void": "Set: cannot fall into the void; hovers below the world bottom",
+  "tooltip.beingtowarddeath.youming_armor.set_reflect": "Set: reflects %s damage to the attacker and hostile mobs within %s blocks",
+  "tooltip.beingtowarddeath.youming_armor.drop": "Death drop: floats at the death spot and glows"
 }

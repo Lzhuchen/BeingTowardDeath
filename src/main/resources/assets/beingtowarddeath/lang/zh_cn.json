@@ -311,5 +311,10 @@
   "item.beingtowarddeath.youming_helmet": "幽冥头盔",
   "item.beingtowarddeath.youming_chestplate": "幽冥胸甲",
   "item.beingtowarddeath.youming_leggings": "幽冥护腿",
-  "item.beingtowarddeath.youming_boots": "幽冥靴子"
+  "item.beingtowarddeath.youming_boots": "幽冥靴子",
+  "tooltip.beingtowarddeath.youming_armor.base": "不可破坏 · 抗火：不会被任何伤害损耗",
+  "tooltip.beingtowarddeath.youming_armor.reduction": "受伤时：-%s 点伤害，-%s 比例伤害（每件）",
+  "tooltip.beingtowarddeath.youming_armor.set_void": "套装：不会掉入虚空，悬浮在世界最低处下方",
+  "tooltip.beingtowarddeath.youming_armor.set_reflect": "套装：反弹 %s 伤害给攻击者与周围 %s 格敌对生物",
+  "tooltip.beingtowarddeath.youming_armor.drop": "死亡掉落：悬浮在死亡地点并发光"
 }

@@ -1644,6 +1644,10 @@ public final class BeingTowardDeath {
     @SubscribeEvent
     public void onItemTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
+        if (YoumingArmor.isArmorPiece(stack)) {
+            addYoumingArmorTooltip(event);
+            return;
+        }
         if (stack.is(PURE_SWORD.get())) {
             addPureSwordTooltip(event);
             return;
@@ -2078,6 +2082,27 @@ public final class BeingTowardDeath {
             return String.format(Locale.ROOT, "%.0f", value);
         }
         return String.format(Locale.ROOT, "%.2f", value);
+    }
+
+    /** 幽冥盔甲：在信息栏中列出单件能力与套装效果；穿戴整套时套装效果高亮为金色。 */
+    private static void addYoumingArmorTooltip(ItemTooltipEvent event) {
+        boolean fullSet = event.getEntity() instanceof Player player && YoumingArmor.wornPieces(player) >= 4;
+        event.getToolTip().add(Component.translatable(
+                "tooltip.beingtowarddeath.youming_armor.base").withStyle(ChatFormatting.GRAY));
+        event.getToolTip().add(Component.translatable(
+                "tooltip.beingtowarddeath.youming_armor.reduction",
+                formatNumber(BossConfig.YOUMING_ARMOR_FLAT_REDUCTION),
+                percentValue(BossConfig.YOUMING_ARMOR_PROPORTIONAL_REDUCTION) + "%")
+                .withStyle(ChatFormatting.LIGHT_PURPLE));
+        ChatFormatting setStyle = fullSet ? ChatFormatting.GOLD : ChatFormatting.DARK_GRAY;
+        event.getToolTip().add(Component.translatable(
+                "tooltip.beingtowarddeath.youming_armor.set_void").withStyle(setStyle));
+        event.getToolTip().add(Component.translatable(
+                "tooltip.beingtowarddeath.youming_armor.set_reflect",
+                percentValue(BossConfig.YOUMING_ARMOR_REFLECT_RATIO) + "%",
+                formatNumber(BossConfig.YOUMING_ARMOR_REFLECT_RADIUS)).withStyle(setStyle));
+        event.getToolTip().add(Component.translatable(
+                "tooltip.beingtowarddeath.youming_armor.drop").withStyle(ChatFormatting.DARK_GRAY));
     }
 
     /** 双生花：仅当玩家同时佩戴纯洁之花与染血之花时，在对应花朵的信息栏中追加说明。 */
