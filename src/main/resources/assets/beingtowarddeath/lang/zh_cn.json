@@ -322,10 +322,11 @@
   "item.beingtowarddeath.guide_book": "向死而生 · 引导书",
   "book.beingtowarddeath.guide.page1": "向死而生\n\n在死亡与重生之间寻找希望。\n\n本书简要介绍本模组的核心物品与大致流程。",
   "book.beingtowarddeath.guide.page2": "死亡记录\n\n每一次死亡都会被记录，并转化为抵抗死亡的力量：累积减伤与保命机会。\n\n死亡之眼可查看当前记录。",
-  "book.beingtowarddeath.guide.page3": "护符与饰品\n\n逆殁之环：进入幽冥神殿的钥匙。\n\n纸玫瑰、白玫瑰、红玫瑰、纯洁之花与染血之花等饰品各有独特增益。",
-  "book.beingtowarddeath.guide.page4": "结晶与旺盛\n\n带有旺盛效果的生物死亡时，会按死因额外掉落对应结晶。\n\n结晶可用于合成与强化。",
-  "book.beingtowarddeath.guide.page5": "精英怪\n\n精英怪免疫特定伤害、减少所受伤害，并会发动对应结晶的特殊攻击。\n\n击败后掉落与其主免疫对应的结晶。",
-  "book.beingtowarddeath.guide.page6": "幽冥神殿\n\n佩戴逆殁之环右键墓碑进入永夜神殿。\n\n在平台上直面幽冥之主，击败它可获得幽冥锭。",
-  "book.beingtowarddeath.guide.page7": "幽冥河滩\n\n主世界沿河生成的昏暗群系：弱水河流、灵魂沙与灵魂土河岸、水潭、彼岸花和古槐树。\n\n墓碑也在此自然生成。",
-  "book.beingtowarddeath.guide.page8": "幽冥盔甲\n\n在锻造台用钻石套、彼岸花与幽冥锭升级。\n\n不可破坏、不落虚空并悬浮，受伤时减伤，整套还会反伤。"
+  "book.beingtowarddeath.guide.page3": "生命碎片\n\n获取：玩家死亡时，20% 概率在死亡位置生成；触发不死图腾时必定生成 1 个（带有旺盛时额外 5 个）。\n\n用途：食用恢复 4 点生命并获得旺盛，也可右键生物使其获得旺盛；与书合成还能得到引导书。",
+  "book.beingtowarddeath.guide.page4": "护符与饰品\n\n逆殁之环：进入幽冥神殿的钥匙。\n\n纸玫瑰、白玫瑰、红玫瑰、纯洁之花与染血之花等饰品各有独特增益。",
+  "book.beingtowarddeath.guide.page5": "结晶与旺盛\n\n带有旺盛效果的生物死亡时，会按死因额外掉落对应结晶。\n\n结晶可用于合成与强化。",
+  "book.beingtowarddeath.guide.page6": "精英怪\n\n精英怪免疫特定伤害、减少所受伤害，并会发动对应结晶的特殊攻击。\n\n击败后掉落与其主免疫对应的结晶。",
+  "book.beingtowarddeath.guide.page7": "幽冥神殿\n\n佩戴逆殁之环右键墓碑进入永夜神殿。\n\n在平台上直面幽冥之主，击败它可获得幽冥锭。",
+  "book.beingtowarddeath.guide.page8": "幽冥河滩\n\n主世界沿河生成的昏暗群系：弱水河流、灵魂沙与灵魂土河岸、水潭、彼岸花和古槐树。\n\n墓碑也在此自然生成。",
+  "book.beingtowarddeath.guide.page9": "幽冥盔甲\n\n在锻造台用钻石套、彼岸花与幽冥锭升级。\n\n不可破坏、不落虚空并悬浮，受伤时减伤，整套还会反伤。"
 }

@@ -452,6 +452,12 @@ public final class BeingTowardDeath {
                     .sync((holder, player) -> holder == player, CalamityData.STREAM_CODEC)
                     .copyOnDeath()
                     .build());
+    /** 玩家是否已领取过引导书（首次死亡重生或首次触发不死图腾，只生效一次）。 */
+    public static final java.util.function.Supplier<AttachmentType<Boolean>> GUIDE_BOOK_GRANTED =
+            ATTACHMENTS.register("guide_book_granted", () -> AttachmentType.builder(() -> false)
+                    .serialize(com.mojang.serialization.Codec.BOOL.fieldOf("granted"))
+                    .copyOnDeath()
+                    .build());
 
     private static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB =
             TABS.register("main", () -> CreativeModeTab.builder()
@@ -855,6 +861,10 @@ public final class BeingTowardDeath {
     public void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
         if (event.getEntity() instanceof ServerPlayer player && !player.level().isClientSide()) {
             RedRoseItem.resetBloodOnRespawn(player);
+            // 首次死亡重生赠送引导书；末地返回的重生不算死亡（只生效一次）。
+            if (!event.isEndConquered()) {
+                grantGuideBook(player);
+            }
         }
     }
 
@@ -1526,6 +1536,22 @@ public final class BeingTowardDeath {
                     spawnLifeFragment(player, 2.5D);
                 }
             }
+            // 首次触发不死图腾赠送引导书（只生效一次）。
+            if (player instanceof ServerPlayer serverPlayer) {
+                grantGuideBook(serverPlayer);
+            }
+        }
+    }
+
+    /** 首次死亡重生或首次触发不死图腾时给予引导书；两种途径共享同一个只生效一次的标记。 */
+    private static void grantGuideBook(ServerPlayer player) {
+        if (player.getData(GUIDE_BOOK_GRANTED)) {
+            return;
+        }
+        player.setData(GUIDE_BOOK_GRANTED, true);
+        ItemStack book = new ItemStack(GUIDE_BOOK.get());
+        if (!player.addItem(book)) {
+            player.drop(book, false);
         }
     }
 

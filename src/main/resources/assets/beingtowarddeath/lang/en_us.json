@@ -322,10 +322,11 @@
   "item.beingtowarddeath.guide_book": "Being Toward Death · Guide Book",
   "book.beingtowarddeath.guide.page1": "Being Toward Death\n\nSeeking hope between death and rebirth.\n\nThis book briefly introduces the mod's core items and progression.",
   "book.beingtowarddeath.guide.page2": "Death Records\n\nEvery death is recorded and turns into power against death: stacking damage reduction and a second chance.\n\nThe Eye of Death shows your records.",
-  "book.beingtowarddeath.guide.page3": "Charms and Trinkets\n\nRing of Defiance: the key to Youming Temple.\n\nPaper Rose, White Rose, Red Rose, Pure Flower and Blood Flower each grant unique bonuses.",
-  "book.beingtowarddeath.guide.page4": "Crystals and Vigor\n\nCreatures with Vigor drop a matching crystal on death, based on the cause of death.\n\nCrystals are used for crafting and upgrades.",
-  "book.beingtowarddeath.guide.page5": "Elite Monsters\n\nElites are immune to specific damage, take reduced damage and unleash special attacks.\n\nDefeating one drops the crystal matching its main immunity.",
-  "book.beingtowarddeath.guide.page6": "Youming Temple\n\nWear the Ring of Defiance and right-click a tombstone to enter the eternal-night temple.\n\nFace Youming Lord on the platform and defeat it for Youming Ingots.",
-  "book.beingtowarddeath.guide.page7": "Nether Riverbank\n\nA dim overworld biome along rivers: weak-water streams, soul sand and soil banks, ponds, spider lilies and ancient huai trees.\n\nTombstones generate here too.",
-  "book.beingtowarddeath.guide.page8": "Youming Armor\n\nUpgrade diamond armor with a Spider Lily and Youming Ingots at a Smithing Table.\n\nUnbreakable, void-proof hovering, damage reduction, and a set reflect effect."
+  "book.beingtowarddeath.guide.page3": "Life Fragments\n\nObtained: 20% chance at the death spot when a player dies; always one when a Totem of Undying triggers (plus 5 more with Vigor).\n\nUse: eat to heal 4 HP and gain Vigor, or right-click a creature to grant it Vigor. Combine with a Book to craft this Guide Book.",
+  "book.beingtowarddeath.guide.page4": "Charms and Trinkets\n\nRing of Defiance: the key to Youming Temple.\n\nPaper Rose, White Rose, Red Rose, Pure Flower and Blood Flower each grant unique bonuses.",
+  "book.beingtowarddeath.guide.page5": "Crystals and Vigor\n\nCreatures with Vigor drop a matching crystal on death, based on the cause of death.\n\nCrystals are used for crafting and upgrades.",
+  "book.beingtowarddeath.guide.page6": "Elite Monsters\n\nElites are immune to specific damage, take reduced damage and unleash special attacks.\n\nDefeating one drops the crystal matching its main immunity.",
+  "book.beingtowarddeath.guide.page7": "Youming Temple\n\nWear the Ring of Defiance and right-click a tombstone to enter the eternal-night temple.\n\nFace Youming Lord on the platform and defeat it for Youming Ingots.",
+  "book.beingtowarddeath.guide.page8": "Nether Riverbank\n\nA dim overworld biome along rivers: weak-water streams, soul sand and soil banks, ponds, spider lilies and ancient huai trees.\n\nTombstones generate here too.",
+  "book.beingtowarddeath.guide.page9": "Youming Armor\n\nUpgrade diamond armor with a Spider Lily and Youming Ingots at a Smithing Table.\n\nUnbreakable, void-proof hovering, damage reduction, and a set reflect effect."
 }
