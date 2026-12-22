@@ -10,7 +10,6 @@
     "RangedAttackGoalMixin",
     "RangedBowAttackGoalMixin",
     "RangedCrossbowAttackGoalMixin",
-    "OverworldBiomeBuilderMixin",
     "MultiNoiseBiomeSourceMixin"
   ],
   "injectors": {

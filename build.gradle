@@ -26,6 +26,10 @@ sourceSets.main.resources {
 }
 
 repositories {
+    maven {
+        name = 'TerraBlender'
+        url = 'https://maven.minecraftforge.net/'
+    }
 }
 
 base {
@@ -110,6 +114,9 @@ configurations {
 
 dependencies {
     compileOnly files("libs/curios-neoforge-15.0.0+26.1.2-api.jar")
+    // 仅开发环境运行（runServer/runClient）需要的完整前置模组；不会打包进本模组。
+    localRuntime files("libs/curios-neoforge-15.0.0+26.1.2.jar")
+    implementation "com.github.glitchfiend:TerraBlender-neoforge:${terrablender_version}"
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"

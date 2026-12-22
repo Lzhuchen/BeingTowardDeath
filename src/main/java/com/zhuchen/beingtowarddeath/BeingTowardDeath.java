@@ -554,6 +554,8 @@ public final class BeingTowardDeath {
         modBus.addListener(this::onEntityAttributeCreation);
         modBus.addListener(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent.class,
                 event -> event.enqueueWork(BeingTowardDeath::registerDispenserBehaviors));
+        modBus.addListener(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent.class,
+                event -> event.enqueueWork(NetherRiverbankRegion::register));
         NeoForge.EVENT_BUS.register(this);
         YouMingTemple.register();
     }

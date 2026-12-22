@@ -71,3 +71,10 @@ config="${mod_id}.mixins.json"
     versionRange="[15.0.0,)"
     ordering="AFTER"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="terrablender"
+    type="required"
+    versionRange="[26.1.2.0.3,)"
+    ordering="AFTER"
+    side="BOTH"
