@@ -316,5 +316,7 @@
   "tooltip.beingtowarddeath.youming_armor.reduction": "受伤时：-%s 点伤害，-%s 比例伤害（每件）",
   "tooltip.beingtowarddeath.youming_armor.set_void": "套装：不会掉入虚空，悬浮在世界最低处下方",
   "tooltip.beingtowarddeath.youming_armor.set_reflect": "套装：反弹 %s 伤害给攻击者与周围 %s 格敌对生物",
-  "tooltip.beingtowarddeath.youming_armor.drop": "死亡掉落：悬浮在死亡地点并发光"
+  "tooltip.beingtowarddeath.youming_armor.drop": "死亡掉落：悬浮在死亡地点并发光",
+  "message.beingtowarddeath.youming_armor.void_hint": "潜行以离开虚空",
+  "message.beingtowarddeath.youming_armor.void_rescue": "幽冥盔甲将你送回了出生点"
 }

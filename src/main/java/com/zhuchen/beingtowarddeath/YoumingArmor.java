@@ -1,16 +1,22 @@
 package com.zhuchen.beingtowarddeath;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
 
 import com.google.common.collect.Maps;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
@@ -22,6 +28,7 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Relative;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -35,6 +42,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 
@@ -117,6 +125,8 @@ public final class YoumingArmor {
             DamageTypes.FIREWORKS);
     /** 标记正在结算反伤，避免反伤伤害再次触发反伤。 */
     private static final ThreadLocal<Boolean> REFLECTING = ThreadLocal.withInitial(() -> false);
+    /** 正在虚空悬浮的玩家（用于离开虚空或登出时恢复重力）。 */
+    private static final Set<UUID> HOVERING = new HashSet<>();
 
     private static Item armor(Item.Properties properties, ArmorType type) {
         return new Item(properties
@@ -166,20 +176,64 @@ public final class YoumingArmor {
         event.setAmount((float) Math.max(0.0D, (amount - flat) * (1.0D - proportional)));
     }
 
-    /** 整套幽冥盔甲：不会掉入虚空，停在世界最低建筑下方一格并悬浮。 */
+    /** 整套幽冥盔甲：不会掉入虚空，停在世界最低建筑下方一格并悬浮；潜行可返回主世界出生点。 */
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
         if (player.level().isClientSide() || player.isSpectator() || player.getAbilities().flying) {
             return;
         }
-        if (wornPieces(player) < 4) {
+        if (!(player instanceof ServerPlayer serverPlayer)) {
             return;
         }
+        boolean hovering = HOVERING.contains(player.getUUID());
+        if (wornPieces(player) < 4) {
+            if (hovering) {
+                releaseHover(serverPlayer);
+            }
+            return;
+        }
+        if (player.getY() >= player.level().getMinY()) {
+            if (hovering) {
+                releaseHover(serverPlayer);
+            }
+            return;
+        }
+        // 位于世界最低处下方：关闭重力（同时避开服务器的悬空飞行判定）并同步坐标到客户端。
         double floorY = player.level().getMinY() - 1.0D;
-        if (player.getY() < floorY) {
-            player.setPos(player.getX(), floorY, player.getZ());
-            player.setDeltaMovement(0.0D, 0.0D, 0.0D);
-            player.fallDistance = 0.0F;
+        HOVERING.add(player.getUUID());
+        serverPlayer.setNoGravity(true);
+        serverPlayer.setDeltaMovement(Vec3.ZERO);
+        serverPlayer.fallDistance = 0.0F;
+        if (Math.abs(player.getY() - floorY) > 0.01D) {
+            serverPlayer.teleportTo(player.getX(), floorY, player.getZ());
+        }
+        if (serverPlayer.isShiftKeyDown()) {
+            // 潜行脱困：送回主世界出生点，避免在末地虚空等位置死不掉也上不去。
+            BlockPos spawn = serverPlayer.level().getServer().overworld().getRespawnData().pos();
+            releaseHover(serverPlayer);
+            serverPlayer.teleportTo(serverPlayer.level().getServer().overworld(),
+                    spawn.getX() + 0.5D, spawn.getY(), spawn.getZ() + 0.5D,
+                    Set.of(), serverPlayer.getYRot(), serverPlayer.getXRot(), true);
+            serverPlayer.sendOverlayMessage(Component.translatable(
+                    "message.beingtowarddeath.youming_armor.void_rescue"));
+            return;
+        }
+        if (serverPlayer.tickCount % 40 == 0) {
+            serverPlayer.sendOverlayMessage(Component.translatable(
+                    "message.beingtowarddeath.youming_armor.void_hint"));
+        }
+    }
+
+    /** 结束虚空悬浮并恢复重力。 */
+    private static void releaseHover(ServerPlayer player) {
+        HOVERING.remove(player.getUUID());
+        player.setNoGravity(false);
+    }
+
+    /** 登出时结束悬浮，避免 NoGravity 被写入存档。 */
+    public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            releaseHover(player);
         }
     }
 
@@ -204,9 +258,8 @@ public final class YoumingArmor {
         RandomSource random = player.getRandom();
         ResourceKey<DamageType> type = REFLECT_TYPES.get(random.nextInt(REFLECT_TYPES.size()));
         Entity attacker = event.getSource().getEntity();
-        DamageSource source = attacker != null
-                ? level.damageSources().source(type, attacker)
-                : level.damageSources().source(type);
+        // 反伤归属穿甲玩家：击杀计入玩家，敌对生物仇恨指向玩家而不是互相攻击。
+        DamageSource source = level.damageSources().source(type, player);
 
         List<LivingEntity> targets = new ArrayList<>();
         if (attacker instanceof LivingEntity living && living != player && living.isAlive()) {
