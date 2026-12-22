@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "beingtowarddeath:block/huai_slab"
+    },
+    "type=double": {
+      "model": "beingtowarddeath:block/huai_planks"
+    },
+    "type=top": {
+      "model": "beingtowarddeath:block/huai_slab_top"
+    }
+  }
+}

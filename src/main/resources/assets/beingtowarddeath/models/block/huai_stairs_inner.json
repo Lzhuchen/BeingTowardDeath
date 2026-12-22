@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "beingtowarddeath:block/huai_planks",
+    "side": "beingtowarddeath:block/huai_planks",
+    "top": "beingtowarddeath:block/huai_planks"
+  }
+}

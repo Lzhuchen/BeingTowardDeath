@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:lightning_rod",
+    "B": "minecraft:copper_block",
+    "C": "beingtowarddeath:thunder_crystal"
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "result": {
+    "id": "beingtowarddeath:thunder_bead",
+    "count": 1
+  }
+}

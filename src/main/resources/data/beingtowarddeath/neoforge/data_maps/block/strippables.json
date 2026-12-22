@@ -1,0 +1,10 @@
+{
+  "values": {
+    "beingtowarddeath:huai_log": {
+      "stripped_block": "beingtowarddeath:stripped_huai_log"
+    },
+    "beingtowarddeath:huai_wood": {
+      "stripped_block": "beingtowarddeath:stripped_huai_wood"
+    }
+  }
+}

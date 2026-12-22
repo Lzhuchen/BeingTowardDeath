@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "beingtowarddeath:piercing_crystal",
+    "B": "minecraft:arrow",
+    "C": "minecraft:pointed_dripstone"
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "result": {
+    "id": "beingtowarddeath:cone_spine",
+    "count": 1
+  }
+}

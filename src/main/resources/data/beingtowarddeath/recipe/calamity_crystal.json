@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "beingtowarddeath:gravity_crystal",
+    "A": "minecraft:amethyst_block",
+    "C": "minecraft:crying_obsidian",
+    "B": "minecraft:beacon",
+    "V": "beingtowarddeath:void_feather",
+    "N": "minecraft:netherite_block"
+  },
+  "pattern": [
+    "GAG",
+    "CBC",
+    "VNV"
+  ],
+  "result": {
+    "id": "beingtowarddeath:calamity_crystal",
+    "count": 1
+  }
+}

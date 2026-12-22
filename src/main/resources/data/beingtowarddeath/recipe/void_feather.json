@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "beingtowarddeath:void_crystal",
+    "B": "minecraft:feather"
+  },
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "result": {
+    "id": "beingtowarddeath:void_feather",
+    "count": 1
+  }
+}

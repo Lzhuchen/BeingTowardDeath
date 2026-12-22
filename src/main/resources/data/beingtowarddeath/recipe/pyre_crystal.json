@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "beingtowarddeath:flame_crystal",
+    "B": "minecraft:lava_bucket",
+    "C": "minecraft:magma_block",
+    "D": "minecraft:fire_charge"
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "ABA"
+  ],
+  "result": {
+    "id": "beingtowarddeath:pyre_crystal",
+    "count": 1
+  }
+}

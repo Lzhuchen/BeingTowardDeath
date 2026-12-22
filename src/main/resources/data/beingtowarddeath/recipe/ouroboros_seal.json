@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "V": "beingtowarddeath:void_crystal",
+    "D": "minecraft:dragon_head",
+    "W": "beingtowarddeath:wither_crystal",
+    "E": "minecraft:end_crystal",
+    "T": "minecraft:totem_of_undying",
+    "M": "beingtowarddeath:magic_crystal",
+    "B": "minecraft:dragon_breath",
+    "H": "beingtowarddeath:thunder_crystal"
+  },
+  "pattern": [
+    "VDW",
+    "ETE",
+    "MBH"
+  ],
+  "result": {
+    "id": "beingtowarddeath:ouroboros_seal",
+    "count": 1
+  }
+}

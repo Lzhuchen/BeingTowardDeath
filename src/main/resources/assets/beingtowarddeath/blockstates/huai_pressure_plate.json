@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "beingtowarddeath:block/huai_pressure_plate"
+    },
+    "powered=true": {
+      "model": "beingtowarddeath:block/huai_pressure_plate_down"
+    }
+  }
+}

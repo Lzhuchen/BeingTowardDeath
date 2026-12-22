@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "beingtowarddeath:block/huai_log_side",
+    "side": "beingtowarddeath:block/huai_log_side"
+  }
+}

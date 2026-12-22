@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": "beingtowarddeath:life_fragment",
+    "F": "beingtowarddeath:blood_flower",
+    "B": "minecraft:blaze_rod"
+  },
+  "pattern": [
+    "LLF",
+    "  B",
+    "  B"
+  ],
+  "result": {
+    "id": "beingtowarddeath:blood_scythe",
+    "count": 1
+  }
+}

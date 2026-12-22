@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    "beingtowarddeath:huai_planks"
+  ],
+  "result": {
+    "id": "beingtowarddeath:huai_button"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "beingtowarddeath:void_crystal",
+    "B": "minecraft:dragon_breath",
+    "C": "minecraft:glass_bottle"
+  },
+  "pattern": [
+    " A ",
+    "BCB",
+    " A "
+  ],
+  "result": {
+    "id": "beingtowarddeath:void_core",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "beingtowarddeath:block/huai_sapling"
+  }
+}

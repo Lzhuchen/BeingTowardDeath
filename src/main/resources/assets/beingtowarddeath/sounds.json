@@ -1,0 +1,11 @@
+{
+  "youming_boss_theme": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "beingtowarddeath:youming_boss_theme",
+        "stream": true
+      }
+    ]
+  }
+}

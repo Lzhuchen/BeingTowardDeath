@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:soul_sand",
+    "B": "minecraft:wither_rose",
+    "C": "beingtowarddeath:wither_crystal"
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "result": {
+    "id": "beingtowarddeath:silence_core",
+    "count": 1
+  }
+}

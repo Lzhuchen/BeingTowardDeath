@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    "#beingtowarddeath:huai_logs"
+  ],
+  "result": {
+    "count": 4,
+    "id": "beingtowarddeath:huai_planks"
+  }
+}

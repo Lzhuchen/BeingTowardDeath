@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": "beingtowarddeath:undead_essence",
+    "b": "beingtowarddeath:wither_crystal",
+    "c": "beingtowarddeath:undead_essence",
+    "d": "minecraft:nether_star",
+    "e": "beingtowarddeath:dragon_heart",
+    "f": "minecraft:nether_star",
+    "g": "beingtowarddeath:life_fragment",
+    "h": "beingtowarddeath:void_crystal",
+    "i": "beingtowarddeath:life_fragment"
+  },
+  "pattern": [
+    "abc",
+    "def",
+    "ghi"
+  ],
+  "result": {
+    "id": "beingtowarddeath:death_heart",
+    "count": 1
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "attributes": {
+    "minecraft:visual/fog_color": "#8a8a86",
+    "minecraft:visual/fog_start_distance": 8.0,
+    "minecraft:visual/fog_end_distance": 128.0,
+    "minecraft:visual/sky_fog_end_distance": 192.0,
+    "minecraft:visual/sky_color": "#8e8e8a",
+    "minecraft:visual/water_fog_color": "#7f8480",
+    "minecraft:visual/sky_light_color": "#b4b4b0",
+    "minecraft:visual/sky_light_factor": 0.45,
+    "minecraft:visual/ambient_light_color": "#38383a",
+    "minecraft:visual/block_light_tint": "#b8b4ac"
+  },
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
+  "downfall": 0.6,
+  "effects": {
+    "foliage_color": "#a8b0a0",
+    "grass_color": "#a8b0a0",
+    "water_color": "#9aa39a"
+  },
+  "features": [
+    [
+      "beingtowarddeath:nether_riverbank_terrain"
+    ],
+    [
+      "beingtowarddeath:nether_pond"
+    ],
+    [],
+    [
+      "minecraft:monster_room",
+      "minecraft:monster_room_deep"
+    ],
+    [],
+    [],
+    [
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_copper"
+    ],
+    [],
+    [
+      "minecraft:spring_water",
+      "minecraft:spring_lava"
+    ],
+    [
+      "beingtowarddeath:spider_lily_patch",
+      "beingtowarddeath:youming_huai_tree",
+      "beingtowarddeath:tombstone"
+    ],
+    [
+      "beingtowarddeath:weak_water_replace"
+    ]
+  ],
+  "has_precipitation": true,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [
+      {
+        "type": "minecraft:bat",
+        "maxCount": 8,
+        "minCount": 8,
+        "weight": 10
+      }
+    ],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [
+      {
+        "type": "minecraft:spider",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 100
+      },
+      {
+        "type": "minecraft:zombie",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 95
+      },
+      {
+        "type": "minecraft:skeleton",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 100
+      },
+      {
+        "type": "minecraft:creeper",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 100
+      },
+      {
+        "type": "minecraft:enderman",
+        "maxCount": 4,
+        "minCount": 1,
+        "weight": 10
+      },
+      {
+        "type": "minecraft:witch",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 5
+      },
+      {
+        "type": "minecraft:drowned",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 100
+      }
+    ],
+    "underground_water_creature": [
+      {
+        "type": "minecraft:glow_squid",
+        "maxCount": 6,
+        "minCount": 4,
+        "weight": 10
+      }
+    ],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.25
+}

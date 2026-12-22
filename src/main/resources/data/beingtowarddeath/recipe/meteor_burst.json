@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "beingtowarddeath:explosion_crystal",
+    "B": "minecraft:fire_charge",
+    "C": "minecraft:tnt",
+    "D": "minecraft:magma_block"
+  },
+  "pattern": [
+    "ABA",
+    "CDC",
+    "ABA"
+  ],
+  "result": {
+    "id": "beingtowarddeath:meteor_burst",
+    "count": 1
+  }
+}

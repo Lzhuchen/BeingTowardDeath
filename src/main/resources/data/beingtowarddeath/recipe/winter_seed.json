@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "beingtowarddeath:frost_crystal",
+    "B": "minecraft:blue_ice",
+    "C": "minecraft:powder_snow_bucket"
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "result": {
+    "id": "beingtowarddeath:winter_seed",
+    "count": 1
+  }
+}

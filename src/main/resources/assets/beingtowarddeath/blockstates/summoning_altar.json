@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activated=false": {
+      "model": "beingtowarddeath:block/summoning_altar"
+    },
+    "activated=true": {
+      "model": "beingtowarddeath:block/summoning_altar"
+    }
+  }
+}

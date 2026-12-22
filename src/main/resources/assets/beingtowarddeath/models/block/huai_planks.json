@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "beingtowarddeath:block/huai_planks"
+  }
+}

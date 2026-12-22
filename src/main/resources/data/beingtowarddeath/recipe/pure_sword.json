@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": "beingtowarddeath:life_fragment",
+    "P": "beingtowarddeath:pure_flower",
+    "B": "minecraft:breeze_rod"
+  },
+  "pattern": [
+    "L  ",
+    "P  ",
+    "B  "
+  ],
+  "result": {
+    "id": "beingtowarddeath:pure_sword",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": "beingtowarddeath:life_fragment",
+    "O": "beingtowarddeath:ouroboros_seal",
+    "C": "beingtowarddeath:calamity_crystal",
+    "T": "minecraft:totem_of_undying",
+    "E": "beingtowarddeath:eye_of_death"
+  },
+  "pattern": [
+    "LOL",
+    "CTC",
+    "LEL"
+  ],
+  "result": {
+    "id": "beingtowarddeath:death_ring",
+    "count": 1
+  }
+}

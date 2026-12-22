@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "beingtowarddeath:magic_crystal",
+    "B": "minecraft:dragon_breath"
+  },
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "result": {
+    "id": "beingtowarddeath:dragon_breath_shot",
+    "count": 1
+  }
+}

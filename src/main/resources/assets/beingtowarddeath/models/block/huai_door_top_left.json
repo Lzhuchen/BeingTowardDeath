@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_left",
+  "textures": {
+    "bottom": "beingtowarddeath:block/huai_door_bottom",
+    "top": "beingtowarddeath:block/huai_door_top"
+  }
+}

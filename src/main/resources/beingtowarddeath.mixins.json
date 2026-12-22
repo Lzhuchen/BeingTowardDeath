@@ -1,0 +1,20 @@
+{
+  "required": false,
+  "package": "com.zhuchen.beingtowarddeath.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "CrossbowAttackMixin",
+    "LivingEntityMixin",
+    "MeleeAttackGoalMixin",
+    "OcelotAttackGoalMixin",
+    "RangedAttackGoalMixin",
+    "RangedBowAttackGoalMixin",
+    "RangedCrossbowAttackGoalMixin",
+    "OverworldBiomeBuilderMixin",
+    "MultiNoiseBiomeSourceMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "minVersion": "0.8"
+}

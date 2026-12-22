@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": "minecraft:obsidian",
+    "D": "minecraft:dragon_head",
+    "S": "minecraft:echo_shard",
+    "E": "minecraft:ender_eye",
+    "T": "minecraft:ghast_tear",
+    "H": "minecraft:creaking_heart"
+  },
+  "pattern": [
+    "ODO",
+    "SES",
+    "THT"
+  ],
+  "result": {
+    "id": "beingtowarddeath:eye_of_death",
+    "count": 1
+  }
+}

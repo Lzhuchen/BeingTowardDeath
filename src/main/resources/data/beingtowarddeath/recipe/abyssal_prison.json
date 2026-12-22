@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "beingtowarddeath:tide_crystal",
+    "B": "minecraft:crying_obsidian",
+    "C": "minecraft:water_bucket"
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "result": {
+    "id": "beingtowarddeath:abyssal_prison",
+    "count": 1
+  }
+}

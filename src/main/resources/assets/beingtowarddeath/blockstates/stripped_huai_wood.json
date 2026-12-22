@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "beingtowarddeath:block/stripped_huai_wood",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "beingtowarddeath:block/stripped_huai_wood"
+    },
+    "axis=z": {
+      "model": "beingtowarddeath:block/stripped_huai_wood",
+      "x": 90
+    }
+  }
+}

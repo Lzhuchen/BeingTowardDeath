@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "beingtowarddeath:block/huai_sapling"
+  }
+}

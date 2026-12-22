@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "beingtowarddeath:block/huai_leaves_light"
+  }
+}

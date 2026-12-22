@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "beingtowarddeath:huai_door",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "half": "lower"
+          }
+        },
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "beingtowarddeath:huai_door"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "beingtowarddeath:blocks/huai_door"
+}

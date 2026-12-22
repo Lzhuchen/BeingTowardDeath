@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:rotten_flesh",
+    "B": "beingtowarddeath:hunger_crystal"
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "result": {
+    "id": "beingtowarddeath:starvation_cut",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "beingtowarddeath:gravity_crystal",
+    "B": "minecraft:iron_ingot",
+    "C": "minecraft:sand"
+  },
+  "pattern": [
+    "ABA",
+    "CBC",
+    "ABA"
+  ],
+  "result": {
+    "id": "beingtowarddeath:magnet_shot",
+    "count": 1
+  }
+}
