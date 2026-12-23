@@ -100,6 +100,13 @@ public final class ClientSetup {
         event.register(BeingTowardDeath.CALAMITY_MENU.get(), CalamityScreen::new);
     }
 
+    /** 幽冥盔甲穿戴时使用 3D 防具模型与各自图集。 */
+    @SubscribeEvent
+    public static void onRegisterClientExtensions(
+            net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {
+        YoumingArmorModels.register(event);
+    }
+
     /**
      * 槐树叶在「幽冥河滩」群系中使用群系植被颜色（灰白滤镜），其它群系保持原贴图颜色。
      */
