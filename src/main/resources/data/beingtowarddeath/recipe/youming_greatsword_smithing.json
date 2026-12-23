@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "beingtowarddeath:spider_lily",
+  "base": "minecraft:netherite_sword",
+  "addition": "beingtowarddeath:eclipse_ore",
+  "result": {
+    "id": "beingtowarddeath:youming_greatsword"
+  }
+}

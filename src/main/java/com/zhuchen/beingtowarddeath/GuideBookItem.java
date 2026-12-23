@@ -30,7 +30,8 @@ public final class GuideBookItem extends Item {
             "book.beingtowarddeath.guide.page6",
             "book.beingtowarddeath.guide.page7",
             "book.beingtowarddeath.guide.page8",
-            "book.beingtowarddeath.guide.page9");
+            "book.beingtowarddeath.guide.page9",
+            "book.beingtowarddeath.guide.page10");
 
     public GuideBookItem(Properties properties) {
         super(properties.component(DataComponents.WRITTEN_BOOK_CONTENT, content()));

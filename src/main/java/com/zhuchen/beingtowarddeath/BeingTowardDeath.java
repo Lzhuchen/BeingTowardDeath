@@ -478,6 +478,10 @@ public final class BeingTowardDeath {
                         output.accept(YoumingArmor.YOUMING_CHESTPLATE.get());
                         output.accept(YoumingArmor.YOUMING_LEGGINGS.get());
                         output.accept(YoumingArmor.YOUMING_BOOTS.get());
+                        output.accept(YoumingWeapons.GREATSWORD.get());
+                        output.accept(YoumingWeapons.SCYTHE.get());
+                        output.accept(YoumingWeapons.AXE.get());
+                        output.accept(YoumingWeapons.BOW.get());
                         output.accept(HuaiWood.HUAI_LOG_ITEM.get());
                         output.accept(HuaiWood.HUAI_LEAVES_ITEM.get());
                         output.accept(HuaiWood.HUAI_WOOD_ITEM.get());
@@ -536,6 +540,7 @@ public final class BeingTowardDeath {
     public BeingTowardDeath(IEventBus modBus) {
         HuaiWood.bootstrap();
         YoumingArmor.bootstrap();
+        YoumingWeapons.bootstrap();
         ENTITIES.register(modBus);
         FLUID_TYPES.register(modBus);
         FLUIDS.register(modBus);
@@ -1680,6 +1685,10 @@ public final class BeingTowardDeath {
             addYoumingArmorTooltip(event);
             return;
         }
+        if (YoumingWeapons.isWeapon(stack)) {
+            addYoumingWeaponTooltip(event);
+            return;
+        }
         if (stack.is(PURE_SWORD.get())) {
             addPureSwordTooltip(event);
             return;
@@ -2135,6 +2144,38 @@ public final class BeingTowardDeath {
                 formatNumber(BossConfig.YOUMING_ARMOR_REFLECT_RADIUS)).withStyle(setStyle));
         event.getToolTip().add(Component.translatable(
                 "tooltip.beingtowarddeath.youming_armor.drop").withStyle(ChatFormatting.DARK_GRAY));
+    }
+
+    /** 幽冥武器：列出共享特性与各武器的伤害、攻速、攻击距离等说明。 */
+    private static void addYoumingWeaponTooltip(ItemTooltipEvent event) {
+        ItemStack stack = event.getItemStack();
+        event.getToolTip().add(Component.translatable(
+                "tooltip.beingtowarddeath.youming_weapon.base").withStyle(ChatFormatting.GRAY));
+        double bonus = net.minecraft.world.item.ToolMaterial.NETHERITE.attackDamageBonus();
+        if (stack.is(YoumingWeapons.GREATSWORD.get())) {
+            event.getToolTip().add(Component.translatable(
+                    "tooltip.beingtowarddeath.youming_weapon.greatsword",
+                    formatNumber(YoumingWeapons.GREATSWORD_DAMAGE_BASELINE + bonus),
+                    formatNumber(4.0D + YoumingWeapons.GREATSWORD_ATTACK_SPEED),
+                    formatNumber(YoumingWeapons.GREATSWORD_REACH)).withStyle(ChatFormatting.LIGHT_PURPLE));
+        } else if (stack.is(YoumingWeapons.SCYTHE.get())) {
+            event.getToolTip().add(Component.translatable(
+                    "tooltip.beingtowarddeath.youming_weapon.scythe",
+                    formatNumber(YoumingWeapons.SCYTHE_DAMAGE_BASELINE + bonus),
+                    formatNumber(4.0D + YoumingWeapons.SCYTHE_ATTACK_SPEED),
+                    formatNumber(YoumingWeapons.SCYTHE_REACH)).withStyle(ChatFormatting.LIGHT_PURPLE));
+        } else if (stack.is(YoumingWeapons.AXE.get())) {
+            event.getToolTip().add(Component.translatable(
+                    "tooltip.beingtowarddeath.youming_weapon.axe",
+                    formatNumber(YoumingWeapons.AXE_DAMAGE_BASELINE + bonus),
+                    formatNumber(4.0D + YoumingWeapons.AXE_ATTACK_SPEED),
+                    formatNumber(YoumingWeapons.AXE_REACH)).withStyle(ChatFormatting.LIGHT_PURPLE));
+        } else if (stack.is(YoumingWeapons.BOW.get())) {
+            event.getToolTip().add(Component.translatable(
+                    "tooltip.beingtowarddeath.youming_weapon.bow",
+                    percentValue(YoumingBowItem.POWER_MULTIPLIER - 1.0D) + "%")
+                    .withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
     }
 
     /** 双生花：仅当玩家同时佩戴纯洁之花与染血之花时，在对应花朵的信息栏中追加说明。 */

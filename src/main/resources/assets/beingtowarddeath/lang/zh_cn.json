@@ -328,5 +328,15 @@
   "book.beingtowarddeath.guide.page6": "精英怪\n\n精英怪免疫特定伤害、减少所受伤害，并会发动对应结晶的特殊攻击。\n\n击败后掉落与其主免疫对应的结晶。",
   "book.beingtowarddeath.guide.page7": "幽冥神殿\n\n佩戴逆殁之环右键墓碑进入永夜神殿。\n\n在平台上直面幽冥之主，击败它可获得幽冥锭。",
   "book.beingtowarddeath.guide.page8": "幽冥河滩\n\n主世界沿河生成的昏暗群系：弱水河流、灵魂沙与灵魂土河岸、水潭、彼岸花和古槐树。\n\n墓碑也在此自然生成。",
-  "book.beingtowarddeath.guide.page9": "幽冥盔甲\n\n在锻造台用钻石套、彼岸花与幽冥锭升级。\n\n不可破坏、不落虚空并悬浮，受伤时减伤，整套还会反伤。"
+  "book.beingtowarddeath.guide.page9": "幽冥盔甲\n\n在锻造台用钻石套、彼岸花与幽冥锭升级。\n\n不可破坏、不落虚空并悬浮，受伤时减伤，整套还会反伤。",
+  "item.beingtowarddeath.youming_greatsword": "幽冥巨剑",
+  "item.beingtowarddeath.youming_scythe": "幽冥长镰",
+  "item.beingtowarddeath.youming_axe": "幽冥战斧",
+  "item.beingtowarddeath.youming_bow": "幽冥长弓",
+  "tooltip.beingtowarddeath.youming_weapon.base": "不可破坏 · 抗火：与幽冥盔甲同材质",
+  "tooltip.beingtowarddeath.youming_weapon.greatsword": "巨剑：%s 点伤害，攻击速度 %s，攻击距离 +%s 格",
+  "tooltip.beingtowarddeath.youming_weapon.scythe": "长镰：%s 点伤害，攻击速度 %s，攻击距离 +%s 格",
+  "tooltip.beingtowarddeath.youming_weapon.axe": "战斧：%s 点伤害，攻击速度 %s，攻击距离 +%s 格，可击破盾牌",
+  "tooltip.beingtowarddeath.youming_weapon.bow": "长弓：箭矢初速与伤害提升 %s，蓄力射击必定暴击",
+  "book.beingtowarddeath.guide.page10": "幽冥武器\n\n在锻造台以彼岸花为模板、幽冥锭为材料升级：下界合金剑 → 幽冥巨剑，染血之镰 → 幽冥长镰，下界合金斧 → 幽冥战斧，弓 → 幽冥长弓。\n\n全部不可破坏、抗火；巨剑重击、长镰长距横扫、战斧破盾、长弓蓄力必暴。"
 }

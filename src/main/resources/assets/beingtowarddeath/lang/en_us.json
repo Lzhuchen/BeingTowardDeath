@@ -328,5 +328,15 @@
   "book.beingtowarddeath.guide.page6": "Elite Monsters\n\nElites are immune to specific damage, take reduced damage and unleash special attacks.\n\nDefeating one drops the crystal matching its main immunity.",
   "book.beingtowarddeath.guide.page7": "Youming Temple\n\nWear the Ring of Defiance and right-click a tombstone to enter the eternal-night temple.\n\nFace Youming Lord on the platform and defeat it for Youming Ingots.",
   "book.beingtowarddeath.guide.page8": "Nether Riverbank\n\nA dim overworld biome along rivers: weak-water streams, soul sand and soil banks, ponds, spider lilies and ancient huai trees.\n\nTombstones generate here too.",
-  "book.beingtowarddeath.guide.page9": "Youming Armor\n\nUpgrade diamond armor with a Spider Lily and Youming Ingots at a Smithing Table.\n\nUnbreakable, void-proof hovering, damage reduction, and a set reflect effect."
+  "book.beingtowarddeath.guide.page9": "Youming Armor\n\nUpgrade diamond armor with a Spider Lily and Youming Ingots at a Smithing Table.\n\nUnbreakable, void-proof hovering, damage reduction, and a set reflect effect.",
+  "item.beingtowarddeath.youming_greatsword": "Youming Greatsword",
+  "item.beingtowarddeath.youming_scythe": "Youming Scythe",
+  "item.beingtowarddeath.youming_axe": "Youming Battleaxe",
+  "item.beingtowarddeath.youming_bow": "Youming Longbow",
+  "tooltip.beingtowarddeath.youming_weapon.base": "Unbreakable · Fire resistant: same material as Youming Armor",
+  "tooltip.beingtowarddeath.youming_weapon.greatsword": "Greatsword: %s damage, %s attack speed, +%s block reach",
+  "tooltip.beingtowarddeath.youming_weapon.scythe": "Scythe: %s damage, %s attack speed, +%s block reach",
+  "tooltip.beingtowarddeath.youming_weapon.axe": "Battleaxe: %s damage, %s attack speed, +%s block reach, disables shields",
+  "tooltip.beingtowarddeath.youming_weapon.bow": "Longbow: arrow speed and damage +%s, charged shots always crit",
+  "book.beingtowarddeath.guide.page10": "Youming Weapons\n\nUpgrade at a Smithing Table with a Spider Lily template and Youming Ingots: Netherite Sword → Youming Greatsword, Blood Scythe → Youming Scythe, Netherite Axe → Youming Battleaxe, Bow → Youming Longbow.\n\nAll are unbreakable and fire resistant; the greatsword hits hard, the scythe has long reach, the battleaxe breaks shields, and the longbow crits at full draw."
 }
