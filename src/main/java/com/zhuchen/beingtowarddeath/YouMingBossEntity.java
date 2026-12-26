@@ -67,6 +67,15 @@ public class YouMingBossEntity extends Monster {
             SynchedEntityData.defineId(YouMingBossEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> DATA_PHASE2 =
             SynchedEntityData.defineId(YouMingBossEntity.class, EntityDataSerializers.BOOLEAN);
+    /** 同步给客户端的护盾状态：颜色 RGB、层数、是否生效、是否恢复中。 */
+    private static final EntityDataAccessor<Integer> DATA_SHIELD_COLOR =
+            SynchedEntityData.defineId(YouMingBossEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_SHIELD_LAYERS =
+            SynchedEntityData.defineId(YouMingBossEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> DATA_SHIELD_ACTIVE =
+            SynchedEntityData.defineId(YouMingBossEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DATA_SHIELD_RECOVERING =
+            SynchedEntityData.defineId(YouMingBossEntity.class, EntityDataSerializers.BOOLEAN);
 
     private final ServerBossEvent bossEvent = new ServerBossEvent(
             UUID.randomUUID(),
@@ -140,6 +149,39 @@ public class YouMingBossEntity extends Monster {
         builder.define(DATA_ANIMATION_TICKS, 0);
         builder.define(DATA_PHASE, BossPhase.INTRO.ordinal());
         builder.define(DATA_PHASE2, false);
+        builder.define(DATA_SHIELD_COLOR, ShieldType.GRAY.color());
+        builder.define(DATA_SHIELD_LAYERS, 0);
+        builder.define(DATA_SHIELD_ACTIVE, false);
+        builder.define(DATA_SHIELD_RECOVERING, false);
+    }
+
+    /** 把服务端护盾状态写入同步数据，供头盔感知与客户端 HUD 读取。 */
+    private void syncShieldState() {
+        this.entityData.set(DATA_SHIELD_COLOR, shield.color().color());
+        this.entityData.set(DATA_SHIELD_LAYERS, shield.layers());
+        this.entityData.set(DATA_SHIELD_ACTIVE, phase == BossPhase.PHASE1 && shield.isActive());
+        this.entityData.set(DATA_SHIELD_RECOVERING, phase == BossPhase.PHASE1 && shield.isRecovering());
+    }
+
+    public int getShieldColorRgb() {
+        return this.entityData.get(DATA_SHIELD_COLOR);
+    }
+
+    public int getShieldLayers() {
+        return this.entityData.get(DATA_SHIELD_LAYERS);
+    }
+
+    public boolean isShieldActive() {
+        return this.entityData.get(DATA_SHIELD_ACTIVE);
+    }
+
+    public boolean isShieldRecovering() {
+        return this.entityData.get(DATA_SHIELD_RECOVERING);
+    }
+
+    /** 服务端判定：第一阶段且护盾生效。 */
+    public boolean hasCombatShield() {
+        return phase == BossPhase.PHASE1 && shield.isActive();
     }
 
     public int getAnimation() {
@@ -290,6 +332,7 @@ public class YouMingBossEntity extends Monster {
         if (phase == BossPhase.TRANSITION || now % 10 == 0) {
             updateBossBarName();
         }
+        syncShieldState();
         handleVoid(level);
         updateAnimation(now);
     }
@@ -313,6 +356,7 @@ public class YouMingBossEntity extends Monster {
     private void beginPhase1(long now) {
         setPhase(BossPhase.PHASE1);
         shield.restore(now);
+        syncShieldState();
         lastShieldColor = shield.color();
         nextSlashTick = now;
         fieldCredits = 0.0D;
@@ -844,6 +888,7 @@ public class YouMingBossEntity extends Monster {
             boolean matchingShield = type == shield.color() && shield.color() != ShieldType.GRAY;
             if (matchingShield) {
                 shield.absorb(type, now);
+                syncShieldState();
                 updateBossBarName();
                 return false;
             }

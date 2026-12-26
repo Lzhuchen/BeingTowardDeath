@@ -1032,20 +1032,300 @@ public final class BossConfigFile {
             APPLY.add(() -> BossConfig.NETHER_RIVERBANK_POND_MAX_SLOPE = nether_riverbank_pond_max_slope_value.get());
         }
         {
-            final ModConfigSpec.ConfigValue<Double> youming_armor_flat_reduction_value = builder.defineInRange("youming_armor_flat_reduction", BossConfig.YOUMING_ARMOR_FLAT_REDUCTION, 0.0D, 20.0D);
-            APPLY.add(() -> BossConfig.YOUMING_ARMOR_FLAT_REDUCTION = youming_armor_flat_reduction_value.get());
+            final ModConfigSpec.ConfigValue<Double> youming_energy_max_value = builder.defineInRange("youming_energy_max", BossConfig.YOUMING_ENERGY_MAX, 1.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.YOUMING_ENERGY_MAX = youming_energy_max_value.get());
         }
         {
-            final ModConfigSpec.ConfigValue<Double> youming_armor_proportional_reduction_value = builder.defineInRange("youming_armor_proportional_reduction", BossConfig.YOUMING_ARMOR_PROPORTIONAL_REDUCTION, 0.0D, 1.0D);
-            APPLY.add(() -> BossConfig.YOUMING_ARMOR_PROPORTIONAL_REDUCTION = youming_armor_proportional_reduction_value.get());
+            final ModConfigSpec.ConfigValue<Double> youming_energy_gain_per_damage_dealt_value = builder.defineInRange("youming_energy_gain_per_damage_dealt", BossConfig.YOUMING_ENERGY_GAIN_PER_DAMAGE_DEALT, 0.0D, 100.0D);
+            APPLY.add(() -> BossConfig.YOUMING_ENERGY_GAIN_PER_DAMAGE_DEALT = youming_energy_gain_per_damage_dealt_value.get());
         }
         {
-            final ModConfigSpec.ConfigValue<Double> youming_armor_reflect_ratio_value = builder.defineInRange("youming_armor_reflect_ratio", BossConfig.YOUMING_ARMOR_REFLECT_RATIO, 0.0D, 1.0D);
-            APPLY.add(() -> BossConfig.YOUMING_ARMOR_REFLECT_RATIO = youming_armor_reflect_ratio_value.get());
+            final ModConfigSpec.ConfigValue<Double> youming_energy_gain_dealt_cap_value = builder.defineInRange("youming_energy_gain_dealt_cap", BossConfig.YOUMING_ENERGY_GAIN_DEALT_CAP, 0.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.YOUMING_ENERGY_GAIN_DEALT_CAP = youming_energy_gain_dealt_cap_value.get());
         }
         {
-            final ModConfigSpec.ConfigValue<Double> youming_armor_reflect_radius_value = builder.defineInRange("youming_armor_reflect_radius", BossConfig.YOUMING_ARMOR_REFLECT_RADIUS, 0.0D, 32.0D);
-            APPLY.add(() -> BossConfig.YOUMING_ARMOR_REFLECT_RADIUS = youming_armor_reflect_radius_value.get());
+            final ModConfigSpec.ConfigValue<Double> youming_energy_gain_per_damage_taken_value = builder.defineInRange("youming_energy_gain_per_damage_taken", BossConfig.YOUMING_ENERGY_GAIN_PER_DAMAGE_TAKEN, 0.0D, 100.0D);
+            APPLY.add(() -> BossConfig.YOUMING_ENERGY_GAIN_PER_DAMAGE_TAKEN = youming_energy_gain_per_damage_taken_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_energy_gain_taken_cap_value = builder.defineInRange("youming_energy_gain_taken_cap", BossConfig.YOUMING_ENERGY_GAIN_TAKEN_CAP, 0.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.YOUMING_ENERGY_GAIN_TAKEN_CAP = youming_energy_gain_taken_cap_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_helmet_sense_radius_value = builder.defineInRange("youming_helmet_sense_radius", BossConfig.YOUMING_HELMET_SENSE_RADIUS, 0.0D, 64.0D);
+            APPLY.add(() -> BossConfig.YOUMING_HELMET_SENSE_RADIUS = youming_helmet_sense_radius_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_helmet_sense_interval_ticks_value = builder.defineInRange("youming_helmet_sense_interval_ticks", BossConfig.YOUMING_HELMET_SENSE_INTERVAL_TICKS, 1, 200);
+            APPLY.add(() -> BossConfig.YOUMING_HELMET_SENSE_INTERVAL_TICKS = youming_helmet_sense_interval_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_helmet_sense_max_targets_value = builder.defineInRange("youming_helmet_sense_max_targets", BossConfig.YOUMING_HELMET_SENSE_MAX_TARGETS, 1, 128);
+            APPLY.add(() -> BossConfig.YOUMING_HELMET_SENSE_MAX_TARGETS = youming_helmet_sense_max_targets_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_barrier_max_energy_value = builder.defineInRange("youming_barrier_max_energy", BossConfig.YOUMING_BARRIER_MAX_ENERGY, 1.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.YOUMING_BARRIER_MAX_ENERGY = youming_barrier_max_energy_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_barrier_gain_multiplier_value = builder.defineInRange("youming_barrier_gain_multiplier", BossConfig.YOUMING_BARRIER_GAIN_MULTIPLIER, 0.0D, 100.0D);
+            APPLY.add(() -> BossConfig.YOUMING_BARRIER_GAIN_MULTIPLIER = youming_barrier_gain_multiplier_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_barrier_gain_per_hit_cap_value = builder.defineInRange("youming_barrier_gain_per_hit_cap", BossConfig.YOUMING_BARRIER_GAIN_PER_HIT_CAP, 0.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.YOUMING_BARRIER_GAIN_PER_HIT_CAP = youming_barrier_gain_per_hit_cap_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_barrier_gain_per_second_cap_value = builder.defineInRange("youming_barrier_gain_per_second_cap", BossConfig.YOUMING_BARRIER_GAIN_PER_SECOND_CAP, 0.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.YOUMING_BARRIER_GAIN_PER_SECOND_CAP = youming_barrier_gain_per_second_cap_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_barrier_combat_timeout_ticks_value = builder.defineInRange("youming_barrier_combat_timeout_ticks", BossConfig.YOUMING_BARRIER_COMBAT_TIMEOUT_TICKS, 0, 72000);
+            APPLY.add(() -> BossConfig.YOUMING_BARRIER_COMBAT_TIMEOUT_TICKS = youming_barrier_combat_timeout_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_barrier_decay_per_second_value = builder.defineInRange("youming_barrier_decay_per_second", BossConfig.YOUMING_BARRIER_DECAY_PER_SECOND, 0.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.YOUMING_BARRIER_DECAY_PER_SECOND = youming_barrier_decay_per_second_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_barrier_absorb_amount_value = builder.defineInRange("youming_barrier_absorb_amount", BossConfig.YOUMING_BARRIER_ABSORB_AMOUNT, 0.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.YOUMING_BARRIER_ABSORB_AMOUNT = youming_barrier_absorb_amount_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_barrier_absorb_ticks_value = builder.defineInRange("youming_barrier_absorb_ticks", BossConfig.YOUMING_BARRIER_ABSORB_TICKS, 1, 72000);
+            APPLY.add(() -> BossConfig.YOUMING_BARRIER_ABSORB_TICKS = youming_barrier_absorb_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_barrier_cooldown_ticks_value = builder.defineInRange("youming_barrier_cooldown_ticks", BossConfig.YOUMING_BARRIER_COOLDOWN_TICKS, 0, 72000);
+            APPLY.add(() -> BossConfig.YOUMING_BARRIER_COOLDOWN_TICKS = youming_barrier_cooldown_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_shadow_sprint_ticks_value = builder.defineInRange("youming_shadow_sprint_ticks", BossConfig.YOUMING_SHADOW_SPRINT_TICKS, 1, 72000);
+            APPLY.add(() -> BossConfig.YOUMING_SHADOW_SPRINT_TICKS = youming_shadow_sprint_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_shadow_max_stacks_value = builder.defineInRange("youming_shadow_max_stacks", BossConfig.YOUMING_SHADOW_MAX_STACKS, 1, 3);
+            APPLY.add(() -> BossConfig.YOUMING_SHADOW_MAX_STACKS = youming_shadow_max_stacks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_shadow_duration_ticks_value = builder.defineInRange("youming_shadow_duration_ticks", BossConfig.YOUMING_SHADOW_DURATION_TICKS, 1, 72000);
+            APPLY.add(() -> BossConfig.YOUMING_SHADOW_DURATION_TICKS = youming_shadow_duration_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_shadow_damage_reduction_value = builder.defineInRange("youming_shadow_damage_reduction", BossConfig.YOUMING_SHADOW_DAMAGE_REDUCTION, 0.0D, 0.95D);
+            APPLY.add(() -> BossConfig.YOUMING_SHADOW_DAMAGE_REDUCTION = youming_shadow_damage_reduction_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_shadow_min_horizontal_move_value = builder.defineInRange("youming_shadow_min_horizontal_move", BossConfig.YOUMING_SHADOW_MIN_HORIZONTAL_MOVE, 0.0D, 1.0D);
+            APPLY.add(() -> BossConfig.YOUMING_SHADOW_MIN_HORIZONTAL_MOVE = youming_shadow_min_horizontal_move_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_boots_hover_ticks_value = builder.defineInRange("youming_boots_hover_ticks", BossConfig.YOUMING_BOOTS_HOVER_TICKS, 1, 1200);
+            APPLY.add(() -> BossConfig.YOUMING_BOOTS_HOVER_TICKS = youming_boots_hover_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_boots_hover_cooldown_ticks_value = builder.defineInRange("youming_boots_hover_cooldown_ticks", BossConfig.YOUMING_BOOTS_HOVER_COOLDOWN_TICKS, 0, 72000);
+            APPLY.add(() -> BossConfig.YOUMING_BOOTS_HOVER_COOLDOWN_TICKS = youming_boots_hover_cooldown_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_boots_slow_fall_ticks_value = builder.defineInRange("youming_boots_slow_fall_ticks", BossConfig.YOUMING_BOOTS_SLOW_FALL_TICKS, 1, 72000);
+            APPLY.add(() -> BossConfig.YOUMING_BOOTS_SLOW_FALL_TICKS = youming_boots_slow_fall_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_life_death_radius_value = builder.defineInRange("youming_life_death_radius", BossConfig.YOUMING_LIFE_DEATH_RADIUS, 0.0D, 32.0D);
+            APPLY.add(() -> BossConfig.YOUMING_LIFE_DEATH_RADIUS = youming_life_death_radius_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_life_death_hostile_damage_value = builder.defineInRange("youming_life_death_hostile_damage", BossConfig.YOUMING_LIFE_DEATH_HOSTILE_DAMAGE, 0.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.YOUMING_LIFE_DEATH_HOSTILE_DAMAGE = youming_life_death_hostile_damage_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_life_death_special_damage_value = builder.defineInRange("youming_life_death_special_damage", BossConfig.YOUMING_LIFE_DEATH_SPECIAL_DAMAGE, 0.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.YOUMING_LIFE_DEATH_SPECIAL_DAMAGE = youming_life_death_special_damage_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_life_death_reduction_ticks_value = builder.defineInRange("youming_life_death_reduction_ticks", BossConfig.YOUMING_LIFE_DEATH_REDUCTION_TICKS, 1, 72000);
+            APPLY.add(() -> BossConfig.YOUMING_LIFE_DEATH_REDUCTION_TICKS = youming_life_death_reduction_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_life_death_damage_reduction_value = builder.defineInRange("youming_life_death_damage_reduction", BossConfig.YOUMING_LIFE_DEATH_DAMAGE_REDUCTION, 0.0D, 0.95D);
+            APPLY.add(() -> BossConfig.YOUMING_LIFE_DEATH_DAMAGE_REDUCTION = youming_life_death_damage_reduction_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_life_death_cooldown_ticks_value = builder.defineInRange("youming_life_death_cooldown_ticks", BossConfig.YOUMING_LIFE_DEATH_COOLDOWN_TICKS, 0, 72000);
+            APPLY.add(() -> BossConfig.YOUMING_LIFE_DEATH_COOLDOWN_TICKS = youming_life_death_cooldown_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_descent_cost_value = builder.defineInRange("youming_descent_cost", BossConfig.YOUMING_DESCENT_COST, 0.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.YOUMING_DESCENT_COST = youming_descent_cost_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_descent_radius_value = builder.defineInRange("youming_descent_radius", BossConfig.YOUMING_DESCENT_RADIUS, 0.0D, 64.0D);
+            APPLY.add(() -> BossConfig.YOUMING_DESCENT_RADIUS = youming_descent_radius_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_descent_duration_ticks_value = builder.defineInRange("youming_descent_duration_ticks", BossConfig.YOUMING_DESCENT_DURATION_TICKS, 1, 72000);
+            APPLY.add(() -> BossConfig.YOUMING_DESCENT_DURATION_TICKS = youming_descent_duration_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_descent_cooldown_ticks_value = builder.defineInRange("youming_descent_cooldown_ticks", BossConfig.YOUMING_DESCENT_COOLDOWN_TICKS, 0, 72000);
+            APPLY.add(() -> BossConfig.YOUMING_DESCENT_COOLDOWN_TICKS = youming_descent_cooldown_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_descent_enemy_slow_value = builder.defineInRange("youming_descent_enemy_slow", BossConfig.YOUMING_DESCENT_ENEMY_SLOW, 0.0D, 0.90D);
+            APPLY.add(() -> BossConfig.YOUMING_DESCENT_ENEMY_SLOW = youming_descent_enemy_slow_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_descent_damage_bonus_value = builder.defineInRange("youming_descent_damage_bonus", BossConfig.YOUMING_DESCENT_DAMAGE_BONUS, 0.0D, 10.0D);
+            APPLY.add(() -> BossConfig.YOUMING_DESCENT_DAMAGE_BONUS = youming_descent_damage_bonus_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_descent_damage_reduction_value = builder.defineInRange("youming_descent_damage_reduction", BossConfig.YOUMING_DESCENT_DAMAGE_REDUCTION, 0.0D, 0.95D);
+            APPLY.add(() -> BossConfig.YOUMING_DESCENT_DAMAGE_REDUCTION = youming_descent_damage_reduction_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_descent_extra_damage_value = builder.defineInRange("youming_descent_extra_damage", BossConfig.YOUMING_DESCENT_EXTRA_DAMAGE, 0.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.YOUMING_DESCENT_EXTRA_DAMAGE = youming_descent_extra_damage_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_greatsword_mark_max_stacks_value = builder.defineInRange("youming_greatsword_mark_max_stacks", BossConfig.YOUMING_GREATSWORD_MARK_MAX_STACKS, 1, 20);
+            APPLY.add(() -> BossConfig.YOUMING_GREATSWORD_MARK_MAX_STACKS = youming_greatsword_mark_max_stacks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_greatsword_mark_duration_ticks_value = builder.defineInRange("youming_greatsword_mark_duration_ticks", BossConfig.YOUMING_GREATSWORD_MARK_DURATION_TICKS, 1, 72000);
+            APPLY.add(() -> BossConfig.YOUMING_GREATSWORD_MARK_DURATION_TICKS = youming_greatsword_mark_duration_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_greatsword_slash_damage_value = builder.defineInRange("youming_greatsword_slash_damage", BossConfig.YOUMING_GREATSWORD_SLASH_DAMAGE, 0.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.YOUMING_GREATSWORD_SLASH_DAMAGE = youming_greatsword_slash_damage_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_greatsword_skill_cooldown_ticks_value = builder.defineInRange("youming_greatsword_skill_cooldown_ticks", BossConfig.YOUMING_GREATSWORD_SKILL_COOLDOWN_TICKS, 0, 72000);
+            APPLY.add(() -> BossConfig.YOUMING_GREATSWORD_SKILL_COOLDOWN_TICKS = youming_greatsword_skill_cooldown_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_greatsword_skill_damage_value = builder.defineInRange("youming_greatsword_skill_damage", BossConfig.YOUMING_GREATSWORD_SKILL_DAMAGE, 0.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.YOUMING_GREATSWORD_SKILL_DAMAGE = youming_greatsword_skill_damage_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_greatsword_skill_range_value = builder.defineInRange("youming_greatsword_skill_range", BossConfig.YOUMING_GREATSWORD_SKILL_RANGE, 0.0D, 32.0D);
+            APPLY.add(() -> BossConfig.YOUMING_GREATSWORD_SKILL_RANGE = youming_greatsword_skill_range_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_scythe_cleave_radius_value = builder.defineInRange("youming_scythe_cleave_radius", BossConfig.YOUMING_SCYTHE_CLEAVE_RADIUS, 0.0D, 32.0D);
+            APPLY.add(() -> BossConfig.YOUMING_SCYTHE_CLEAVE_RADIUS = youming_scythe_cleave_radius_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_scythe_cleave_ratio_value = builder.defineInRange("youming_scythe_cleave_ratio", BossConfig.YOUMING_SCYTHE_CLEAVE_RATIO, 0.0D, 5.0D);
+            APPLY.add(() -> BossConfig.YOUMING_SCYTHE_CLEAVE_RATIO = youming_scythe_cleave_ratio_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_scythe_cleave_max_targets_value = builder.defineInRange("youming_scythe_cleave_max_targets", BossConfig.YOUMING_SCYTHE_CLEAVE_MAX_TARGETS, 0, 32);
+            APPLY.add(() -> BossConfig.YOUMING_SCYTHE_CLEAVE_MAX_TARGETS = youming_scythe_cleave_max_targets_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_scythe_lifesteal_hostile_value = builder.defineInRange("youming_scythe_lifesteal_hostile", BossConfig.YOUMING_SCYTHE_LIFESTEAL_HOSTILE, 0.0D, 1.0D);
+            APPLY.add(() -> BossConfig.YOUMING_SCYTHE_LIFESTEAL_HOSTILE = youming_scythe_lifesteal_hostile_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_scythe_lifesteal_special_value = builder.defineInRange("youming_scythe_lifesteal_special", BossConfig.YOUMING_SCYTHE_LIFESTEAL_SPECIAL, 0.0D, 1.0D);
+            APPLY.add(() -> BossConfig.YOUMING_SCYTHE_LIFESTEAL_SPECIAL = youming_scythe_lifesteal_special_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_scythe_lifesteal_cap_per_swing_value = builder.defineInRange("youming_scythe_lifesteal_cap_per_swing", BossConfig.YOUMING_SCYTHE_LIFESTEAL_CAP_PER_SWING, 0.0D, 100.0D);
+            APPLY.add(() -> BossConfig.YOUMING_SCYTHE_LIFESTEAL_CAP_PER_SWING = youming_scythe_lifesteal_cap_per_swing_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_scythe_skill_cooldown_ticks_value = builder.defineInRange("youming_scythe_skill_cooldown_ticks", BossConfig.YOUMING_SCYTHE_SKILL_COOLDOWN_TICKS, 0, 72000);
+            APPLY.add(() -> BossConfig.YOUMING_SCYTHE_SKILL_COOLDOWN_TICKS = youming_scythe_skill_cooldown_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_scythe_skill_damage_value = builder.defineInRange("youming_scythe_skill_damage", BossConfig.YOUMING_SCYTHE_SKILL_DAMAGE, 0.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.YOUMING_SCYTHE_SKILL_DAMAGE = youming_scythe_skill_damage_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_scythe_skill_radius_value = builder.defineInRange("youming_scythe_skill_radius", BossConfig.YOUMING_SCYTHE_SKILL_RADIUS, 0.0D, 32.0D);
+            APPLY.add(() -> BossConfig.YOUMING_SCYTHE_SKILL_RADIUS = youming_scythe_skill_radius_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_axe_shield_bonus_damage_value = builder.defineInRange("youming_axe_shield_bonus_damage", BossConfig.YOUMING_AXE_SHIELD_BONUS_DAMAGE, 0.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.YOUMING_AXE_SHIELD_BONUS_DAMAGE = youming_axe_shield_bonus_damage_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_axe_sunder_max_stacks_value = builder.defineInRange("youming_axe_sunder_max_stacks", BossConfig.YOUMING_AXE_SUNDER_MAX_STACKS, 0, 20);
+            APPLY.add(() -> BossConfig.YOUMING_AXE_SUNDER_MAX_STACKS = youming_axe_sunder_max_stacks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_axe_sunder_duration_ticks_value = builder.defineInRange("youming_axe_sunder_duration_ticks", BossConfig.YOUMING_AXE_SUNDER_DURATION_TICKS, 1, 72000);
+            APPLY.add(() -> BossConfig.YOUMING_AXE_SUNDER_DURATION_TICKS = youming_axe_sunder_duration_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_axe_sunder_damage_per_stack_value = builder.defineInRange("youming_axe_sunder_damage_per_stack", BossConfig.YOUMING_AXE_SUNDER_DAMAGE_PER_STACK, 0.0D, 1.0D);
+            APPLY.add(() -> BossConfig.YOUMING_AXE_SUNDER_DAMAGE_PER_STACK = youming_axe_sunder_damage_per_stack_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_axe_armor_pen_threshold_value = builder.defineInRange("youming_axe_armor_pen_threshold", BossConfig.YOUMING_AXE_ARMOR_PEN_THRESHOLD, 0.0D, 100.0D);
+            APPLY.add(() -> BossConfig.YOUMING_AXE_ARMOR_PEN_THRESHOLD = youming_axe_armor_pen_threshold_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_axe_armor_pen_ratio_value = builder.defineInRange("youming_axe_armor_pen_ratio", BossConfig.YOUMING_AXE_ARMOR_PEN_RATIO, 0.0D, 5.0D);
+            APPLY.add(() -> BossConfig.YOUMING_AXE_ARMOR_PEN_RATIO = youming_axe_armor_pen_ratio_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_axe_armor_pen_cap_value = builder.defineInRange("youming_axe_armor_pen_cap", BossConfig.YOUMING_AXE_ARMOR_PEN_CAP, 0.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.YOUMING_AXE_ARMOR_PEN_CAP = youming_axe_armor_pen_cap_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_axe_skill_cooldown_ticks_value = builder.defineInRange("youming_axe_skill_cooldown_ticks", BossConfig.YOUMING_AXE_SKILL_COOLDOWN_TICKS, 0, 72000);
+            APPLY.add(() -> BossConfig.YOUMING_AXE_SKILL_COOLDOWN_TICKS = youming_axe_skill_cooldown_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_axe_skill_damage_value = builder.defineInRange("youming_axe_skill_damage", BossConfig.YOUMING_AXE_SKILL_DAMAGE, 0.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.YOUMING_AXE_SKILL_DAMAGE = youming_axe_skill_damage_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_axe_skill_shield_bonus_value = builder.defineInRange("youming_axe_skill_shield_bonus", BossConfig.YOUMING_AXE_SKILL_SHIELD_BONUS, 0.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.YOUMING_AXE_SKILL_SHIELD_BONUS = youming_axe_skill_shield_bonus_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_axe_skill_range_value = builder.defineInRange("youming_axe_skill_range", BossConfig.YOUMING_AXE_SKILL_RANGE, 0.0D, 32.0D);
+            APPLY.add(() -> BossConfig.YOUMING_AXE_SKILL_RANGE = youming_axe_skill_range_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_bow_mark_max_stacks_value = builder.defineInRange("youming_bow_mark_max_stacks", BossConfig.YOUMING_BOW_MARK_MAX_STACKS, 1, 20);
+            APPLY.add(() -> BossConfig.YOUMING_BOW_MARK_MAX_STACKS = youming_bow_mark_max_stacks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_bow_mark_duration_ticks_value = builder.defineInRange("youming_bow_mark_duration_ticks", BossConfig.YOUMING_BOW_MARK_DURATION_TICKS, 1, 72000);
+            APPLY.add(() -> BossConfig.YOUMING_BOW_MARK_DURATION_TICKS = youming_bow_mark_duration_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_bow_mark_damage_per_stack_value = builder.defineInRange("youming_bow_mark_damage_per_stack", BossConfig.YOUMING_BOW_MARK_DAMAGE_PER_STACK, 0.0D, 1.0D);
+            APPLY.add(() -> BossConfig.YOUMING_BOW_MARK_DAMAGE_PER_STACK = youming_bow_mark_damage_per_stack_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_bow_mark_extra_cap_value = builder.defineInRange("youming_bow_mark_extra_cap", BossConfig.YOUMING_BOW_MARK_EXTRA_CAP, 0.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.YOUMING_BOW_MARK_EXTRA_CAP = youming_bow_mark_extra_cap_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_bow_tracking_range_value = builder.defineInRange("youming_bow_tracking_range", BossConfig.YOUMING_BOW_TRACKING_RANGE, 0.0D, 128.0D);
+            APPLY.add(() -> BossConfig.YOUMING_BOW_TRACKING_RANGE = youming_bow_tracking_range_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_bow_tracking_ticks_value = builder.defineInRange("youming_bow_tracking_ticks", BossConfig.YOUMING_BOW_TRACKING_TICKS, 1, 72000);
+            APPLY.add(() -> BossConfig.YOUMING_BOW_TRACKING_TICKS = youming_bow_tracking_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_bow_tracking_speed_value = builder.defineInRange("youming_bow_tracking_speed", BossConfig.YOUMING_BOW_TRACKING_SPEED, 0.1D, 10.0D);
+            APPLY.add(() -> BossConfig.YOUMING_BOW_TRACKING_SPEED = youming_bow_tracking_speed_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> youming_bow_tracking_turn_value = builder.defineInRange("youming_bow_tracking_turn", BossConfig.YOUMING_BOW_TRACKING_TURN, 0.01D, 1.0D);
+            APPLY.add(() -> BossConfig.YOUMING_BOW_TRACKING_TURN = youming_bow_tracking_turn_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> youming_bow_skill_cooldown_ticks_value = builder.defineInRange("youming_bow_skill_cooldown_ticks", BossConfig.YOUMING_BOW_SKILL_COOLDOWN_TICKS, 0, 72000);
+            APPLY.add(() -> BossConfig.YOUMING_BOW_SKILL_COOLDOWN_TICKS = youming_bow_skill_cooldown_ticks_value.get());
         }
         return builder.build();
     }
@@ -1125,6 +1405,10 @@ public final class BossConfigFile {
                 Math.max(BossConfig.NETHER_RIVERBANK_POND_RADIUS_MIN, BossConfig.NETHER_RIVERBANK_POND_RADIUS_MAX);
         BossConfig.NETHER_RIVERBANK_POND_DEPTH_MAX =
                 Math.max(BossConfig.NETHER_RIVERBANK_POND_DEPTH_MIN, BossConfig.NETHER_RIVERBANK_POND_DEPTH_MAX);
+        BossConfig.YOUMING_BARRIER_GAIN_PER_SECOND_CAP = Math.max(BossConfig.YOUMING_BARRIER_GAIN_PER_HIT_CAP,
+                Math.min(BossConfig.YOUMING_BARRIER_GAIN_PER_SECOND_CAP, 1000.0D));
+        BossConfig.YOUMING_ENERGY_MAX = Math.max(1.0D, BossConfig.YOUMING_ENERGY_MAX);
+        BossConfig.YOUMING_BARRIER_MAX_ENERGY = Math.max(1.0D, BossConfig.YOUMING_BARRIER_MAX_ENERGY);
         if (BossConfig.FIELD_WEIGHT_ARROW + BossConfig.FIELD_WEIGHT_TIPPED_ARROW
                 + BossConfig.FIELD_WEIGHT_POTION + BossConfig.FIELD_WEIGHT_PROJECTILE <= 0) {
             // 全部为 0 时恢复默认权重，避免场地投掷物随机 nextInt(0) 崩溃。

@@ -452,6 +452,13 @@ public final class BeingTowardDeath {
                     .sync((holder, player) -> holder == player, CalamityData.STREAM_CODEC)
                     .copyOnDeath()
                     .build());
+    /** 幽冥系列每名玩家独立状态：幽冥值、壁垒、冷却、幽影、技能冷却与头盔感知列表。 */
+    public static final java.util.function.Supplier<AttachmentType<YoumingData>> YOUMING =
+            ATTACHMENTS.register("youming", () -> AttachmentType.builder(YoumingData::new)
+                    .serialize(YoumingData.CODEC)
+                    .sync((holder, player) -> holder == player, YoumingData.STREAM_CODEC)
+                    .copyOnDeath()
+                    .build());
     /** 玩家是否已领取过引导书（首次死亡重生或首次触发不死图腾，只生效一次）。 */
     public static final java.util.function.Supplier<AttachmentType<Boolean>> GUIDE_BOOK_GRANTED =
             ATTACHMENTS.register("guide_book_granted", () -> AttachmentType.builder(() -> false)
@@ -563,6 +570,7 @@ public final class BeingTowardDeath {
             modBus.addListener(com.zhuchen.beingtowarddeath.client.ClientSetup::onRegisterEntityRenderers);
             modBus.addListener(com.zhuchen.beingtowarddeath.client.ClientSetup::onRegisterFluidModels);
             modBus.addListener(com.zhuchen.beingtowarddeath.client.ClientSetup::onRegisterKeyMappings);
+            modBus.addListener(com.zhuchen.beingtowarddeath.client.ClientSetup::onRegisterGuiLayers);
             modBus.addListener(com.zhuchen.beingtowarddeath.client.ClientSetup::onRegisterBlockTintSources);
             NeoForge.EVENT_BUS.addListener(com.zhuchen.beingtowarddeath.client.ClientSetup::onClientTick);
             NeoForge.EVENT_BUS.addListener(com.zhuchen.beingtowarddeath.client.ClientSetup::onPlayerLoggingOut);
@@ -578,20 +586,22 @@ public final class BeingTowardDeath {
         modBus.addListener(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent.class,
                 event -> event.enqueueWork(NetherRiverbankRegion::register));
         NeoForge.EVENT_BUS.register(this);
-        NeoForge.EVENT_BUS.addListener(YoumingArmor::onIncomingDamage);
-        NeoForge.EVENT_BUS.addListener(YoumingArmor::onPlayerTick);
-        NeoForge.EVENT_BUS.addListener(YoumingArmor::onLivingDamage);
         NeoForge.EVENT_BUS.addListener(YoumingArmor::onLivingDrops);
-        NeoForge.EVENT_BUS.addListener(YoumingArmor::onPlayerLoggedOut);
         YouMingTemple.register();
     }
 
-    /** 注册花朵主动技能（V 键）的服务端请求包。 */
+    /** 注册花朵主动技能（V 键）与幽冥技能（R 键）的服务端请求包。 */
     private void registerPayloads(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event) {
         event.registrar("1").playToServer(AbilityPayload.TYPE, AbilityPayload.STREAM_CODEC,
                 (payload, context) -> context.enqueueWork(() -> {
                     if (context.player() instanceof ServerPlayer player) {
                         FlowerAbilities.useActive(player);
+                    }
+                }));
+        event.registrar("1").playToServer(YoumingSkillPayload.TYPE, YoumingSkillPayload.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> {
+                    if (context.player() instanceof ServerPlayer player) {
+                        YoumingSkills.useActive(player);
                     }
                 }));
     }
@@ -672,6 +682,7 @@ public final class BeingTowardDeath {
             if (player instanceof ServerPlayer serverPlayer) {
                 FlowerAbilities.onPlayerDeath(serverPlayer);
                 FlowerWeapons.onPlayerDeath(serverPlayer);
+                YoumingSkills.onPlayerDeath(serverPlayer);
             }
             recordDeath(stats, event.getSource());
             stats.wearTicks = 0L;
@@ -779,6 +790,9 @@ public final class BeingTowardDeath {
         }
         FlowerAbilities.tick(player);
         FlowerWeapons.tick(player);
+        YoumingArmor.tickPlayer(player);
+        YoumingSkills.tick(player);
+        player.getData(YOUMING).flushSync(player);
         if (!isEquipped(player, EYE_OF_DEATH.get())) {
             FrozenMobs.releaseOwnedBy(player);
             return;
@@ -860,6 +874,21 @@ public final class BeingTowardDeath {
             RedRoseItem.removeAttributes(player);
             FlowerAbilities.onPlayerLoggedOut(player);
             FlowerWeapons.onPlayerLoggedOut(player);
+            YoumingSkills.onPlayerLoggedOut(player);
+        }
+    }
+
+    @SubscribeEvent
+    public void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            YoumingSkills.onPlayerLogin(player);
+        }
+    }
+
+    @SubscribeEvent
+    public void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            YoumingSkills.onPlayerChangedDimension(player);
         }
     }
 
@@ -867,6 +896,7 @@ public final class BeingTowardDeath {
     public void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
         if (event.getEntity() instanceof ServerPlayer player && !player.level().isClientSide()) {
             RedRoseItem.resetBloodOnRespawn(player);
+            YoumingSkills.onPlayerRespawn(player);
             // 首次死亡重生赠送引导书；末地返回的重生不算死亡（只生效一次）。
             if (!event.isEndConquered()) {
                 grantGuideBook(player);
@@ -1109,6 +1139,7 @@ public final class BeingTowardDeath {
     public void onLevelTick(LevelTickEvent.Post event) {
         if (event.getLevel() instanceof ServerLevel level) {
             CalamityTide.onLevelTick(level);
+            YoumingWeapons.onLevelTick(level);
         }
     }
 
@@ -1149,7 +1180,18 @@ public final class BeingTowardDeath {
             damage = FlowerWeapons.modifyAttackDamage(player, event.getEntity(), damage);
         }
 
+        if (source.getEntity() instanceof ServerPlayer player) {
+            long youmingNow = player.level().getGameTime();
+            if (source.getDirectEntity() == player) {
+                damage = YoumingWeapons.modifyAttackDamage(player, event.getEntity(), damage);
+            }
+            // 幽冥降临：范围内玩家造成伤害 +15%（同类效果不叠加）
+            damage = YoumingSkills.modifyOutgoingDamage(player, damage, youmingNow);
+        }
+
         event.setNewDamage(damage);
+        // 幽冥盔甲：玩家作为受害者的减伤、幽冥壁垒吸收与「生死轮转」触发
+        YoumingArmor.onPreDamage(event);
     }
 
     /** 触之效果可触发的攻击来源：近战，或玩家发射的投掷物。 */
@@ -1224,6 +1266,8 @@ public final class BeingTowardDeath {
         }
         DamageSource source = event.getSource();
         CalamityWither.onDamagePost(event);
+        // 幽冥盔甲：玩家作为受害者受到实际生命伤害后积累幽冥值与壁垒能量
+        YoumingArmor.onPostDamage(event);
         if (!(source.getEntity() instanceof ServerPlayer player)
                 || !(player.level() instanceof ServerLevel level)) {
             return;
@@ -1296,6 +1340,9 @@ public final class BeingTowardDeath {
         if (healthDamage <= 0.0F) {
             return;
         }
+        long youmingNow = level.getGameTime();
+        YoumingWeapons.onAttackLanded(player, target, source, healthDamage, level, youmingNow);
+        YoumingSkills.onPlayerAttackLanded(player, target, healthDamage, level, youmingNow);
         if (source.getDirectEntity() == player) {
             FlowerWeapons.onAttackLanded(player, target, healthDamage);
         }
@@ -2126,56 +2173,155 @@ public final class BeingTowardDeath {
         return String.format(Locale.ROOT, "%.2f", value);
     }
 
-    /** 幽冥盔甲：在信息栏中列出单件能力与套装效果；穿戴整套时套装效果高亮为金色。 */
+    /**
+     * 幽冥盔甲：在信息栏中列出共享特性、幽冥值获取、每件单件效果与四件套效果；
+     * 穿戴整套时套装效果高亮为金色，否则为暗灰色。
+     */
     private static void addYoumingArmorTooltip(ItemTooltipEvent event) {
-        boolean fullSet = event.getEntity() instanceof Player player && YoumingArmor.wornPieces(player) >= 4;
-        event.getToolTip().add(Component.translatable(
-                "tooltip.beingtowarddeath.youming_armor.base").withStyle(ChatFormatting.GRAY));
-        event.getToolTip().add(Component.translatable(
-                "tooltip.beingtowarddeath.youming_armor.reduction",
-                formatNumber(BossConfig.YOUMING_ARMOR_FLAT_REDUCTION),
-                percentValue(BossConfig.YOUMING_ARMOR_PROPORTIONAL_REDUCTION) + "%")
-                .withStyle(ChatFormatting.LIGHT_PURPLE));
+        ItemStack stack = event.getItemStack();
+        boolean fullSet = event.getEntity() instanceof Player player && YoumingArmor.fullSet(player);
+        List<Component> tip = event.getToolTip();
+        tip.add(Component.translatable("tooltip.beingtowarddeath.youming_armor.base")
+                .withStyle(ChatFormatting.GRAY));
+        tip.add(Component.translatable("tooltip.beingtowarddeath.youming_armor.energy",
+                formatNumber(BossConfig.YOUMING_ENERGY_GAIN_PER_DAMAGE_DEALT),
+                formatNumber(BossConfig.YOUMING_ENERGY_GAIN_DEALT_CAP),
+                formatNumber(BossConfig.YOUMING_ENERGY_GAIN_PER_DAMAGE_TAKEN),
+                formatNumber(BossConfig.YOUMING_ENERGY_GAIN_TAKEN_CAP))
+                .withStyle(ChatFormatting.AQUA));
+        if (stack.is(YoumingArmor.YOUMING_HELMET.get())) {
+            tip.add(Component.translatable("tooltip.beingtowarddeath.youming_armor.helmet",
+                    formatNumber(BossConfig.YOUMING_HELMET_SENSE_RADIUS))
+                    .withStyle(ChatFormatting.LIGHT_PURPLE));
+        } else if (stack.is(YoumingArmor.YOUMING_CHESTPLATE.get())) {
+            tip.add(Component.translatable("tooltip.beingtowarddeath.youming_armor.chestplate",
+                    formatNumber(BossConfig.YOUMING_BARRIER_GAIN_MULTIPLIER),
+                    formatNumber(BossConfig.YOUMING_BARRIER_GAIN_PER_HIT_CAP),
+                    formatNumber(BossConfig.YOUMING_BARRIER_GAIN_PER_SECOND_CAP),
+                    formatNumber(BossConfig.YOUMING_BARRIER_COMBAT_TIMEOUT_TICKS / 20.0D),
+                    formatNumber(BossConfig.YOUMING_BARRIER_DECAY_PER_SECOND),
+                    formatNumber(BossConfig.YOUMING_BARRIER_MAX_ENERGY),
+                    formatNumber(BossConfig.YOUMING_BARRIER_ABSORB_AMOUNT),
+                    formatNumber(BossConfig.YOUMING_BARRIER_ABSORB_TICKS / 20.0D),
+                    formatNumber(BossConfig.YOUMING_BARRIER_COOLDOWN_TICKS / 20.0D))
+                    .withStyle(ChatFormatting.LIGHT_PURPLE));
+        } else if (stack.is(YoumingArmor.YOUMING_LEGGINGS.get())) {
+            tip.add(Component.translatable("tooltip.beingtowarddeath.youming_armor.leggings",
+                    formatNumber(BossConfig.YOUMING_SHADOW_SPRINT_TICKS / 20.0D),
+                    BossConfig.YOUMING_SHADOW_MAX_STACKS,
+                    formatNumber(BossConfig.YOUMING_SHADOW_DURATION_TICKS / 20.0D),
+                    percentValue(BossConfig.YOUMING_SHADOW_DAMAGE_REDUCTION) + "%")
+                    .withStyle(ChatFormatting.LIGHT_PURPLE));
+        } else if (stack.is(YoumingArmor.YOUMING_BOOTS.get())) {
+            tip.add(Component.translatable("tooltip.beingtowarddeath.youming_armor.boots",
+                    formatNumber(BossConfig.YOUMING_BOOTS_HOVER_TICKS / 20.0D),
+                    formatNumber(BossConfig.YOUMING_BOOTS_HOVER_COOLDOWN_TICKS / 20.0D),
+                    formatNumber(BossConfig.YOUMING_BOOTS_SLOW_FALL_TICKS / 20.0D))
+                    .withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
         ChatFormatting setStyle = fullSet ? ChatFormatting.GOLD : ChatFormatting.DARK_GRAY;
-        event.getToolTip().add(Component.translatable(
-                "tooltip.beingtowarddeath.youming_armor.set_void").withStyle(setStyle));
-        event.getToolTip().add(Component.translatable(
-                "tooltip.beingtowarddeath.youming_armor.set_reflect",
-                percentValue(BossConfig.YOUMING_ARMOR_REFLECT_RATIO) + "%",
-                formatNumber(BossConfig.YOUMING_ARMOR_REFLECT_RADIUS)).withStyle(setStyle));
-        event.getToolTip().add(Component.translatable(
-                "tooltip.beingtowarddeath.youming_armor.drop").withStyle(ChatFormatting.DARK_GRAY));
+        tip.add(Component.translatable("tooltip.beingtowarddeath.youming_armor.set_passive",
+                formatNumber(BossConfig.YOUMING_ENERGY_MAX),
+                formatNumber(BossConfig.YOUMING_LIFE_DEATH_RADIUS),
+                formatNumber(BossConfig.YOUMING_LIFE_DEATH_HOSTILE_DAMAGE),
+                formatNumber(BossConfig.YOUMING_LIFE_DEATH_SPECIAL_DAMAGE),
+                formatNumber(BossConfig.YOUMING_LIFE_DEATH_REDUCTION_TICKS / 20.0D),
+                percentValue(BossConfig.YOUMING_LIFE_DEATH_DAMAGE_REDUCTION) + "%",
+                formatNumber(BossConfig.YOUMING_LIFE_DEATH_COOLDOWN_TICKS / 20.0D))
+                .withStyle(setStyle));
+        tip.add(Component.translatable("tooltip.beingtowarddeath.youming_armor.set_active",
+                Component.translatable("key.beingtowarddeath.youming_skill"),
+                formatNumber(BossConfig.YOUMING_DESCENT_COST),
+                formatNumber(BossConfig.YOUMING_DESCENT_DURATION_TICKS / 20.0D),
+                formatNumber(BossConfig.YOUMING_DESCENT_RADIUS),
+                percentValue(BossConfig.YOUMING_DESCENT_ENEMY_SLOW) + "%",
+                percentValue(BossConfig.YOUMING_DESCENT_DAMAGE_BONUS) + "%",
+                percentValue(BossConfig.YOUMING_DESCENT_DAMAGE_REDUCTION) + "%",
+                formatNumber(BossConfig.YOUMING_DESCENT_EXTRA_DAMAGE),
+                formatNumber(BossConfig.YOUMING_DESCENT_COOLDOWN_TICKS / 20.0D))
+                .withStyle(setStyle));
+        tip.add(Component.translatable("tooltip.beingtowarddeath.youming_armor.drop")
+                .withStyle(ChatFormatting.DARK_GRAY));
     }
 
-    /** 幽冥武器：列出共享特性与各武器的伤害、攻速、攻击距离等说明。 */
+    /** 幽冥武器：列出共享特性、幽冥值获取、各武器被动机制与主动技能。 */
     private static void addYoumingWeaponTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
-        event.getToolTip().add(Component.translatable(
-                "tooltip.beingtowarddeath.youming_weapon.base").withStyle(ChatFormatting.GRAY));
+        List<Component> tip = event.getToolTip();
+        tip.add(Component.translatable("tooltip.beingtowarddeath.youming_weapon.base")
+                .withStyle(ChatFormatting.GRAY));
+        tip.add(Component.translatable("tooltip.beingtowarddeath.youming_weapon.energy",
+                formatNumber(BossConfig.YOUMING_ENERGY_GAIN_PER_DAMAGE_DEALT),
+                formatNumber(BossConfig.YOUMING_ENERGY_GAIN_DEALT_CAP))
+                .withStyle(ChatFormatting.AQUA));
         double bonus = net.minecraft.world.item.ToolMaterial.NETHERITE.attackDamageBonus();
         if (stack.is(YoumingWeapons.GREATSWORD.get())) {
-            event.getToolTip().add(Component.translatable(
-                    "tooltip.beingtowarddeath.youming_weapon.greatsword",
+            tip.add(Component.translatable("tooltip.beingtowarddeath.youming_weapon.greatsword",
                     formatNumber(YoumingWeapons.GREATSWORD_DAMAGE_BASELINE + bonus),
                     formatNumber(4.0D + YoumingWeapons.GREATSWORD_ATTACK_SPEED),
                     formatNumber(YoumingWeapons.GREATSWORD_REACH)).withStyle(ChatFormatting.LIGHT_PURPLE));
+            tip.add(Component.translatable("tooltip.beingtowarddeath.youming_weapon.greatsword.effect",
+                    BossConfig.YOUMING_GREATSWORD_MARK_MAX_STACKS,
+                    formatNumber(BossConfig.YOUMING_GREATSWORD_MARK_DURATION_TICKS / 20.0D),
+                    formatNumber(BossConfig.YOUMING_GREATSWORD_SLASH_DAMAGE))
+                    .withStyle(ChatFormatting.GRAY));
+            tip.add(Component.translatable("tooltip.beingtowarddeath.youming_weapon.greatsword.active",
+                    formatNumber(BossConfig.YOUMING_GREATSWORD_SKILL_DAMAGE),
+                    formatNumber(BossConfig.YOUMING_GREATSWORD_SKILL_RANGE),
+                    formatNumber(BossConfig.YOUMING_GREATSWORD_SKILL_COOLDOWN_TICKS / 20.0D))
+                    .withStyle(ChatFormatting.GOLD));
         } else if (stack.is(YoumingWeapons.SCYTHE.get())) {
-            event.getToolTip().add(Component.translatable(
-                    "tooltip.beingtowarddeath.youming_weapon.scythe",
+            tip.add(Component.translatable("tooltip.beingtowarddeath.youming_weapon.scythe",
                     formatNumber(YoumingWeapons.SCYTHE_DAMAGE_BASELINE + bonus),
                     formatNumber(4.0D + YoumingWeapons.SCYTHE_ATTACK_SPEED),
                     formatNumber(YoumingWeapons.SCYTHE_REACH)).withStyle(ChatFormatting.LIGHT_PURPLE));
+            tip.add(Component.translatable("tooltip.beingtowarddeath.youming_weapon.scythe.effect",
+                    formatNumber(BossConfig.YOUMING_SCYTHE_CLEAVE_RADIUS),
+                    BossConfig.YOUMING_SCYTHE_CLEAVE_MAX_TARGETS,
+                    percentValue(BossConfig.YOUMING_SCYTHE_CLEAVE_RATIO) + "%",
+                    percentValue(BossConfig.YOUMING_SCYTHE_LIFESTEAL_HOSTILE) + "%",
+                    percentValue(BossConfig.YOUMING_SCYTHE_LIFESTEAL_SPECIAL) + "%",
+                    formatNumber(BossConfig.YOUMING_SCYTHE_LIFESTEAL_CAP_PER_SWING))
+                    .withStyle(ChatFormatting.GRAY));
+            tip.add(Component.translatable("tooltip.beingtowarddeath.youming_weapon.scythe.active",
+                    formatNumber(BossConfig.YOUMING_SCYTHE_SKILL_RADIUS),
+                    formatNumber(BossConfig.YOUMING_SCYTHE_SKILL_DAMAGE),
+                    formatNumber(BossConfig.YOUMING_SCYTHE_SKILL_COOLDOWN_TICKS / 20.0D))
+                    .withStyle(ChatFormatting.GOLD));
         } else if (stack.is(YoumingWeapons.AXE.get())) {
-            event.getToolTip().add(Component.translatable(
-                    "tooltip.beingtowarddeath.youming_weapon.axe",
+            tip.add(Component.translatable("tooltip.beingtowarddeath.youming_weapon.axe",
                     formatNumber(YoumingWeapons.AXE_DAMAGE_BASELINE + bonus),
                     formatNumber(4.0D + YoumingWeapons.AXE_ATTACK_SPEED),
                     formatNumber(YoumingWeapons.AXE_REACH)).withStyle(ChatFormatting.LIGHT_PURPLE));
+            tip.add(Component.translatable("tooltip.beingtowarddeath.youming_weapon.axe.effect",
+                    formatNumber(BossConfig.YOUMING_AXE_SHIELD_BONUS_DAMAGE),
+                    formatNumber(BossConfig.YOUMING_AXE_ARMOR_PEN_THRESHOLD),
+                    formatNumber(BossConfig.YOUMING_AXE_ARMOR_PEN_CAP),
+                    BossConfig.YOUMING_AXE_SUNDER_MAX_STACKS,
+                    formatNumber(BossConfig.YOUMING_AXE_SUNDER_DURATION_TICKS / 20.0D),
+                    percentValue(BossConfig.YOUMING_AXE_SUNDER_DAMAGE_PER_STACK) + "%")
+                    .withStyle(ChatFormatting.GRAY));
+            tip.add(Component.translatable("tooltip.beingtowarddeath.youming_weapon.axe.active",
+                    formatNumber(BossConfig.YOUMING_AXE_SKILL_DAMAGE),
+                    formatNumber(BossConfig.YOUMING_AXE_SKILL_SHIELD_BONUS),
+                    formatNumber(BossConfig.YOUMING_AXE_SKILL_RANGE),
+                    formatNumber(BossConfig.YOUMING_AXE_SKILL_COOLDOWN_TICKS / 20.0D))
+                    .withStyle(ChatFormatting.GOLD));
         } else if (stack.is(YoumingWeapons.BOW.get())) {
-            event.getToolTip().add(Component.translatable(
-                    "tooltip.beingtowarddeath.youming_weapon.bow",
+            tip.add(Component.translatable("tooltip.beingtowarddeath.youming_weapon.bow",
                     percentValue(YoumingBowItem.POWER_MULTIPLIER - 1.0D) + "%")
                     .withStyle(ChatFormatting.LIGHT_PURPLE));
+            tip.add(Component.translatable("tooltip.beingtowarddeath.youming_weapon.bow.effect",
+                    BossConfig.YOUMING_BOW_MARK_MAX_STACKS,
+                    formatNumber(BossConfig.YOUMING_BOW_MARK_DURATION_TICKS / 20.0D),
+                    percentValue(BossConfig.YOUMING_BOW_MARK_DAMAGE_PER_STACK) + "%",
+                    formatNumber(BossConfig.YOUMING_BOW_MARK_EXTRA_CAP))
+                    .withStyle(ChatFormatting.GRAY));
+            tip.add(Component.translatable("tooltip.beingtowarddeath.youming_weapon.bow.active",
+                    formatNumber(BossConfig.YOUMING_BOW_TRACKING_RANGE),
+                    formatNumber(BossConfig.YOUMING_BOW_TRACKING_TICKS / 20.0D),
+                    formatNumber(BossConfig.YOUMING_BOW_SKILL_COOLDOWN_TICKS / 20.0D))
+                    .withStyle(ChatFormatting.GOLD));
         }
     }
 

@@ -526,12 +526,153 @@ public final class BossConfig {
     public static volatile int NETHER_RIVERBANK_POND_EDGE_WIDTH = 2;
     /** 水潭生成前允许的地形高差上限（格）。 */
     public static volatile int NETHER_RIVERBANK_POND_MAX_SLOPE = 3;
-    /** 幽冥盔甲：每件提供的固定减伤（点）。 */
-    public static volatile double YOUMING_ARMOR_FLAT_REDUCTION = 1.0D;
-    /** 幽冥盔甲：每件提供的比例减伤（0.05 = 5%）。 */
-    public static volatile double YOUMING_ARMOR_PROPORTIONAL_REDUCTION = 0.05D;
-    /** 幽冥盔甲：套装反伤比例（受到伤害的百分比）。 */
-    public static volatile double YOUMING_ARMOR_REFLECT_RATIO = 0.5D;
-    /** 幽冥盔甲：套装反伤波及的周围敌对生物半径（格）。 */
-    public static volatile double YOUMING_ARMOR_REFLECT_RADIUS = 8.0D;
+    // ---- 幽冥系列（1.0.203 重设计） ----
+    /** 幽冥值上限（默认 100）。 */
+    public static volatile double YOUMING_ENERGY_MAX = 100.0D;
+    /** 使用幽冥武器造成 1 点实际生命伤害获得的幽冥值。 */
+    public static volatile double YOUMING_ENERGY_GAIN_PER_DAMAGE_DEALT = 0.5D;
+    /** 单次攻击获得幽冥值的上限。 */
+    public static volatile double YOUMING_ENERGY_GAIN_DEALT_CAP = 5.0D;
+    /** 穿戴幽冥盔甲受到 1 点实际生命伤害获得的幽冥值。 */
+    public static volatile double YOUMING_ENERGY_GAIN_PER_DAMAGE_TAKEN = 0.5D;
+    /** 单次受伤获得幽冥值的上限。 */
+    public static volatile double YOUMING_ENERGY_GAIN_TAKEN_CAP = 3.0D;
+    /** 幽冥头盔「幽冥洞察」感知半径（格）。 */
+    public static volatile double YOUMING_HELMET_SENSE_RADIUS = 16.0D;
+    /** 幽冥头盔感知刷新间隔（tick）。 */
+    public static volatile int YOUMING_HELMET_SENSE_INTERVAL_TICKS = 5;
+    /** 幽冥头盔感知最多显示的目标数。 */
+    public static volatile int YOUMING_HELMET_SENSE_MAX_TARGETS = 32;
+    /** 幽冥壁垒能量上限。 */
+    public static volatile double YOUMING_BARRIER_MAX_ENERGY = 100.0D;
+    /** 幽冥壁垒每 1 点实际生命伤害积累的能量。 */
+    public static volatile double YOUMING_BARRIER_GAIN_MULTIPLIER = 3.0D;
+    /** 幽冥壁垒单次受伤最多积累的能量。 */
+    public static volatile double YOUMING_BARRIER_GAIN_PER_HIT_CAP = 15.0D;
+    /** 幽冥壁垒每秒最多积累的能量。 */
+    public static volatile double YOUMING_BARRIER_GAIN_PER_SECOND_CAP = 15.0D;
+    /** 幽冥壁垒脱战判定时间（10 秒）。 */
+    public static volatile int YOUMING_BARRIER_COMBAT_TIMEOUT_TICKS = 200;
+    /** 幽冥壁垒脱战后每秒减少的能量。 */
+    public static volatile double YOUMING_BARRIER_DECAY_PER_SECOND = 5.0D;
+    /** 幽冥壁垒触发后最多吸收的伤害。 */
+    public static volatile double YOUMING_BARRIER_ABSORB_AMOUNT = 8.0D;
+    /** 幽冥壁垒触发后的吸收持续时间（2 秒）。 */
+    public static volatile int YOUMING_BARRIER_ABSORB_TICKS = 40;
+    /** 幽冥壁垒触发冷却（30 秒）。 */
+    public static volatile int YOUMING_BARRIER_COOLDOWN_TICKS = 600;
+    /** 幽影步伐获得一层所需的连续奔跑时间（3 秒）。 */
+    public static volatile int YOUMING_SHADOW_SPRINT_TICKS = 60;
+    /** 幽影步伐最大层数（1–3）。 */
+    public static volatile int YOUMING_SHADOW_MAX_STACKS = 3;
+    /** 每层幽影的持续时间（8 秒）。 */
+    public static volatile int YOUMING_SHADOW_DURATION_TICKS = 160;
+    /** 受击消耗一层幽影后的减伤比例。 */
+    public static volatile double YOUMING_SHADOW_DAMAGE_REDUCTION = 0.15D;
+    /** 判定为有效奔跑所需的最小水平位移（格/tick）。 */
+    public static volatile double YOUMING_SHADOW_MIN_HORIZONTAL_MOVE = 0.08D;
+    /** 踏空滞空持续时间（2 秒）。 */
+    public static volatile int YOUMING_BOOTS_HOVER_TICKS = 40;
+    /** 踏空冷却时间（12 秒）。 */
+    public static volatile int YOUMING_BOOTS_HOVER_COOLDOWN_TICKS = 240;
+    /** 踏空被动缓降效果持续时间（3 秒）。 */
+    public static volatile int YOUMING_BOOTS_SLOW_FALL_TICKS = 60;
+    /** 生死轮转冲击波半径（格）。 */
+    public static volatile double YOUMING_LIFE_DEATH_RADIUS = 5.0D;
+    /** 生死轮转对普通敌对生物的魔法伤害。 */
+    public static volatile double YOUMING_LIFE_DEATH_HOSTILE_DAMAGE = 8.0D;
+    /** 生死轮转对玩家与 Boss 的魔法伤害。 */
+    public static volatile double YOUMING_LIFE_DEATH_SPECIAL_DAMAGE = 4.0D;
+    /** 生死轮转触发后减伤持续时间（3 秒）。 */
+    public static volatile int YOUMING_LIFE_DEATH_REDUCTION_TICKS = 60;
+    /** 生死轮转触发后的减伤比例。 */
+    public static volatile double YOUMING_LIFE_DEATH_DAMAGE_REDUCTION = 0.5D;
+    /** 生死轮转冷却时间（180 秒）。 */
+    public static volatile int YOUMING_LIFE_DEATH_COOLDOWN_TICKS = 3600;
+    /** 幽冥降临消耗的幽冥值。 */
+    public static volatile double YOUMING_DESCENT_COST = 50.0D;
+    /** 幽冥降临光环半径（格）。 */
+    public static volatile double YOUMING_DESCENT_RADIUS = 8.0D;
+    /** 幽冥降临持续时间（8 秒）。 */
+    public static volatile int YOUMING_DESCENT_DURATION_TICKS = 160;
+    /** 幽冥降临冷却时间（60 秒）。 */
+    public static volatile int YOUMING_DESCENT_COOLDOWN_TICKS = 1200;
+    /** 幽冥降临对范围内普通敌对的移速降低比例。 */
+    public static volatile double YOUMING_DESCENT_ENEMY_SLOW = 0.30D;
+    /** 幽冥降临期间玩家造成伤害提升比例。 */
+    public static volatile double YOUMING_DESCENT_DAMAGE_BONUS = 0.15D;
+    /** 幽冥降临期间玩家受到伤害降低比例。 */
+    public static volatile double YOUMING_DESCENT_DAMAGE_REDUCTION = 0.15D;
+    /** 幽冥降临期间玩家每次攻击附加的幽冥（魔法）伤害。 */
+    public static volatile double YOUMING_DESCENT_EXTRA_DAMAGE = 2.0D;
+    /** 幽冥巨剑印记最大层数。 */
+    public static volatile int YOUMING_GREATSWORD_MARK_MAX_STACKS = 4;
+    /** 幽冥巨剑印记持续时间（6 秒）。 */
+    public static volatile int YOUMING_GREATSWORD_MARK_DURATION_TICKS = 120;
+    /** 幽冥巨剑满层印记触发的幽冥斩击伤害。 */
+    public static volatile double YOUMING_GREATSWORD_SLASH_DAMAGE = 10.0D;
+    /** 幽冥巨剑主动技能冷却（10 秒）。 */
+    public static volatile int YOUMING_GREATSWORD_SKILL_COOLDOWN_TICKS = 200;
+    /** 幽冥巨剑主动技能重斩伤害。 */
+    public static volatile double YOUMING_GREATSWORD_SKILL_DAMAGE = 16.0D;
+    /** 幽冥巨剑主动技能选取范围（格）。 */
+    public static volatile double YOUMING_GREATSWORD_SKILL_RANGE = 3.5D;
+    /** 幽冥长镰横扫范围半径（格）。 */
+    public static volatile double YOUMING_SCYTHE_CLEAVE_RADIUS = 2.5D;
+    /** 幽冥长镰横扫伤害占主目标实际伤害的比例。 */
+    public static volatile double YOUMING_SCYTHE_CLEAVE_RATIO = 0.4D;
+    /** 幽冥长镰单次横扫最多波及的目标数。 */
+    public static volatile int YOUMING_SCYTHE_CLEAVE_MAX_TARGETS = 4;
+    /** 幽冥长镰对普通敌对生物的实际伤害吸血比例。 */
+    public static volatile double YOUMING_SCYTHE_LIFESTEAL_HOSTILE = 0.20D;
+    /** 幽冥长镰对玩家与 Boss 的实际伤害吸血比例。 */
+    public static volatile double YOUMING_SCYTHE_LIFESTEAL_SPECIAL = 0.05D;
+    /** 幽冥长镰单次攻击（同 tick）吸血上限。 */
+    public static volatile double YOUMING_SCYTHE_LIFESTEAL_CAP_PER_SWING = 4.0D;
+    /** 幽冥长镰主动技能「幽冥收割」冷却（15 秒）。 */
+    public static volatile int YOUMING_SCYTHE_SKILL_COOLDOWN_TICKS = 300;
+    /** 幽冥长镰主动技能范围伤害。 */
+    public static volatile double YOUMING_SCYTHE_SKILL_DAMAGE = 12.0D;
+    /** 幽冥长镰主动技能范围半径（格）。 */
+    public static volatile double YOUMING_SCYTHE_SKILL_RADIUS = 5.0D;
+    /** 幽冥战斧对护盾/伤害吸收目标的额外破盾伤害。 */
+    public static volatile double YOUMING_AXE_SHIELD_BONUS_DAMAGE = 4.0D;
+    /** 幽冥战斧破甲层数上限。 */
+    public static volatile int YOUMING_AXE_SUNDER_MAX_STACKS = 5;
+    /** 幽冥战斧破甲持续时间（8 秒）。 */
+    public static volatile int YOUMING_AXE_SUNDER_DURATION_TICKS = 160;
+    /** 幽冥战斧每层破甲使目标额外承受的实际伤害比例。 */
+    public static volatile double YOUMING_AXE_SUNDER_DAMAGE_PER_STACK = 0.03D;
+    /** 触发有限护甲穿透所需的目标护甲值。 */
+    public static volatile double YOUMING_AXE_ARMOR_PEN_THRESHOLD = 10.0D;
+    /** 幽冥战斧有限护甲穿透伤害占实际伤害的比例。 */
+    public static volatile double YOUMING_AXE_ARMOR_PEN_RATIO = 0.15D;
+    /** 幽冥战斧单次有限护甲穿透伤害上限。 */
+    public static volatile double YOUMING_AXE_ARMOR_PEN_CAP = 3.0D;
+    /** 幽冥战斧主动技能「破盾重击」冷却（12 秒）。 */
+    public static volatile int YOUMING_AXE_SKILL_COOLDOWN_TICKS = 240;
+    /** 幽冥战斧主动技能基础伤害。 */
+    public static volatile double YOUMING_AXE_SKILL_DAMAGE = 14.0D;
+    /** 幽冥战斧主动技能对护盾目标的额外伤害。 */
+    public static volatile double YOUMING_AXE_SKILL_SHIELD_BONUS = 8.0D;
+    /** 幽冥战斧主动技能选取范围（格）。 */
+    public static volatile double YOUMING_AXE_SKILL_RANGE = 4.0D;
+    /** 幽冥长弓标记最大层数。 */
+    public static volatile int YOUMING_BOW_MARK_MAX_STACKS = 5;
+    /** 幽冥长弓标记持续时间（10 秒）。 */
+    public static volatile int YOUMING_BOW_MARK_DURATION_TICKS = 200;
+    /** 幽冥长弓每层标记使后续攻击额外造成实际伤害的比例。 */
+    public static volatile double YOUMING_BOW_MARK_DAMAGE_PER_STACK = 0.03D;
+    /** 幽冥长弓标记单次额外伤害上限。 */
+    public static volatile double YOUMING_BOW_MARK_EXTRA_CAP = 4.0D;
+    /** 幽冥追猎箭锁定标记目标的最大距离（格）。 */
+    public static volatile double YOUMING_BOW_TRACKING_RANGE = 32.0D;
+    /** 幽冥追猎箭最长追踪时间（4 秒）。 */
+    public static volatile int YOUMING_BOW_TRACKING_TICKS = 80;
+    /** 幽冥追猎箭追踪飞行速度。 */
+    public static volatile double YOUMING_BOW_TRACKING_SPEED = 2.4D;
+    /** 幽冥追猎箭每 tick 转向比例（有限追踪）。 */
+    public static volatile double YOUMING_BOW_TRACKING_TURN = 0.25D;
+    /** 幽冥长弓主动技能「幽冥追猎箭」冷却（10 秒）。 */
+    public static volatile int YOUMING_BOW_SKILL_COOLDOWN_TICKS = 200;
 }

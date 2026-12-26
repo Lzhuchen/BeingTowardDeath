@@ -33,12 +33,31 @@ public final class ClientSetup {
             GLFW.GLFW_KEY_V,
             new KeyMapping.Category(Identifier.fromNamespaceAndPath(BeingTowardDeath.MOD_ID, "flowers")));
 
+    /** 幽冥系列按键分类。 */
+    public static final KeyMapping.Category YOUMING_CATEGORY = new KeyMapping.Category(
+            Identifier.fromNamespaceAndPath(BeingTowardDeath.MOD_ID, "youming"));
+
+    /** 幽冥技能按键（默认 R）：主手幽冥武器主动优先，否则完整四件套施放「幽冥降临」。 */
+    public static final KeyMapping YOUMING_SKILL = new KeyMapping(
+            "key.beingtowarddeath.youming_skill",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_R,
+            YOUMING_CATEGORY);
+
     private ClientSetup() {
     }
 
     public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
         event.registerCategory(FLOWER_SKILL.getCategory());
+        event.registerCategory(YOUMING_CATEGORY);
         event.register(FLOWER_SKILL);
+        event.register(YOUMING_SKILL);
+    }
+
+    public static void onRegisterGuiLayers(net.neoforged.neoforge.client.event.RegisterGuiLayersEvent event) {
+        event.registerAbove(net.neoforged.neoforge.client.gui.VanillaGuiLayers.HOTBAR,
+                Identifier.fromNamespaceAndPath(BeingTowardDeath.MOD_ID, "youming_hud"),
+                YoumingHud.INSTANCE);
     }
 
     public static void onClientTick(ClientTickEvent.Post event) {
@@ -47,10 +66,24 @@ public final class ClientSetup {
         while (FLOWER_SKILL.consumeClick()) {
             clicked = true;
         }
-        if (!clicked || minecraft.player == null || minecraft.screen != null) {
+        boolean youmingClicked = false;
+        while (YOUMING_SKILL.consumeClick()) {
+            youmingClicked = true;
+        }
+        if (minecraft.player == null || minecraft.screen != null) {
             return;
         }
         Player player = minecraft.player;
+        if (youmingClicked) {
+            boolean hasYouming = com.zhuchen.beingtowarddeath.YoumingArmor.wornPieces(player) > 0
+                    || com.zhuchen.beingtowarddeath.YoumingWeapons.isWeapon(player.getMainHandItem());
+            if (hasYouming) {
+                ClientPacketDistributor.sendToServer(com.zhuchen.beingtowarddeath.YoumingSkillPayload.INSTANCE);
+            }
+        }
+        if (!clicked) {
+            return;
+        }
         boolean hasFlower = com.zhuchen.beingtowarddeath.WhiteRoseItem.findWorn(player).getItem()
                 instanceof com.zhuchen.beingtowarddeath.PureFlowerItem
                 || com.zhuchen.beingtowarddeath.RedRoseItem.findWorn(player).getItem()
