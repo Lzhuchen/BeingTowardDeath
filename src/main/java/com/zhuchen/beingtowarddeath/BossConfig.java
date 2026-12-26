@@ -101,8 +101,8 @@ public final class BossConfig {
     public static volatile float ELITE_EXTRA_ATTACK_RATIO = 0.10F;
     /** 精英攻击触发主免疫类型对应特殊攻击的概率。 */
     public static volatile double ELITE_SPECIAL_ATTACK_CHANCE = 0.10D;
-    /** 精英死亡时掉落主免疫类型对应结晶的概率，默认 100%。 */
-    public static volatile double ELITE_CRYSTAL_DROP_CHANCE = 1.0D;
+    /** 精英死亡时掉落主免疫类型对应结晶的概率，默认 50%。 */
+    public static volatile double ELITE_CRYSTAL_DROP_CHANCE = 0.5D;
     /** 弹射物免疫（白色）精英的攻击速度倍率，近战与远程攻击均生效。 */
     public static volatile float ELITE_WHITE_ATTACK_SPEED_MULTIPLIER = 1.5F;
 
