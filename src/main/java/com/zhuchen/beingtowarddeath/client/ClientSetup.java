@@ -76,7 +76,8 @@ public final class ClientSetup {
         Player player = minecraft.player;
         if (youmingClicked) {
             boolean hasYouming = com.zhuchen.beingtowarddeath.YoumingArmor.wornPieces(player) > 0
-                    || com.zhuchen.beingtowarddeath.YoumingWeapons.isWeapon(player.getMainHandItem());
+                    || com.zhuchen.beingtowarddeath.YoumingWeapons.isWeapon(player.getMainHandItem())
+                    || com.zhuchen.beingtowarddeath.ExplosionEquipment.isHammer(player.getMainHandItem());
             if (hasYouming) {
                 ClientPacketDistributor.sendToServer(com.zhuchen.beingtowarddeath.YoumingSkillPayload.INSTANCE);
             }

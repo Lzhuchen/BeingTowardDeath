@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "E": "beingtowarddeath:explosion_crystal",
+    "N": "beingtowarddeath:eclipse_ore",
+    "G": "minecraft:gold_ingot",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "ENE",
+    "GSG",
+    "ENE"
+  ],
+  "result": {
+    "id": "beingtowarddeath:explosion_hammer",
+    "count": 1
+  }
+}

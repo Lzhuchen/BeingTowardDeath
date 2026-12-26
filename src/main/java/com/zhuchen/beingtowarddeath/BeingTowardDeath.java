@@ -489,6 +489,8 @@ public final class BeingTowardDeath {
                         output.accept(YoumingWeapons.SCYTHE.get());
                         output.accept(YoumingWeapons.AXE.get());
                         output.accept(YoumingWeapons.BOW.get());
+                        output.accept(ExplosionEquipment.HAMMER.get());
+                        output.accept(ExplosionEquipment.CORE.get());
                         output.accept(HuaiWood.HUAI_LOG_ITEM.get());
                         output.accept(HuaiWood.HUAI_LEAVES_ITEM.get());
                         output.accept(HuaiWood.HUAI_WOOD_ITEM.get());
@@ -548,6 +550,7 @@ public final class BeingTowardDeath {
         HuaiWood.bootstrap();
         YoumingArmor.bootstrap();
         YoumingWeapons.bootstrap();
+        ExplosionEquipment.bootstrap();
         ENTITIES.register(modBus);
         FLUID_TYPES.register(modBus);
         FLUIDS.register(modBus);
@@ -641,6 +644,8 @@ public final class BeingTowardDeath {
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(PURE_SWORD);
             event.accept(BLOOD_SCYTHE);
+            event.accept(ExplosionEquipment.HAMMER.get());
+            event.accept(ExplosionEquipment.CORE.get());
         }
     }
 
@@ -876,6 +881,7 @@ public final class BeingTowardDeath {
             FlowerAbilities.onPlayerLoggedOut(player);
             FlowerWeapons.onPlayerLoggedOut(player);
             YoumingSkills.onPlayerLoggedOut(player);
+            ExplosionCombat.onPlayerLoggedOut(player);
         }
     }
 
@@ -1146,11 +1152,26 @@ public final class BeingTowardDeath {
 
     @SubscribeEvent
     public void onDamagePre(LivingDamageEvent.Pre event) {
-        if (event.getEntity().level().isClientSide() || APPLYING_EXTRA.get()) {
+        if (event.getEntity().level().isClientSide()) {
             return;
         }
         DamageSource source = event.getSource();
         float damage = event.getNewDamage();
+        // 爆裂核心：只对爆炸类型伤害生效，且在额外伤害（APPLYING_EXTRA）提前返回之前统一结算，
+        // 使普通爆炸与冲击扩散/陨爆/爆裂反震等额外爆裂伤害都只按同一规则增伤/减伤一次；
+        // 对 Boss 的增伤不会突破 BossConfig.DAMAGE_CAP 上限。
+        if (source.is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION)) {
+            if (source.getEntity() instanceof ServerPlayer attacker) {
+                damage = ExplosionEquipment.modifyOutgoingExplosionDamage(attacker, event.getEntity(), source, damage);
+            }
+            if (event.getEntity() instanceof ServerPlayer wearer) {
+                damage = ExplosionEquipment.reduceIncomingExplosionDamage(wearer, source, damage);
+            }
+            event.setNewDamage(damage);
+        }
+        if (APPLYING_EXTRA.get()) {
+            return;
+        }
         damage = CalamityWither.modifyDamage(event);
 
         if (source.getEntity() instanceof Player player && source.getDirectEntity() == player) {
@@ -1269,6 +1290,8 @@ public final class BeingTowardDeath {
         CalamityWither.onDamagePost(event);
         // 幽冥盔甲：玩家作为受害者受到实际生命伤害后积累幽冥值与壁垒能量
         YoumingArmor.onPostDamage(event);
+        // 爆裂核心：佩戴者受到有效近战攻击时的「爆裂反震」
+        ExplosionCombat.onPlayerDamaged(event);
         if (!(source.getEntity() instanceof ServerPlayer player)
                 || !(player.level() instanceof ServerLevel level)) {
             return;
@@ -1342,6 +1365,7 @@ public final class BeingTowardDeath {
             return;
         }
         long youmingNow = level.getGameTime();
+        ExplosionCombat.onAttackLanded(player, target, source, healthDamage, level, youmingNow);
         YoumingWeapons.onAttackLanded(player, target, source, healthDamage, level, youmingNow);
         YoumingSkills.onPlayerAttackLanded(player, target, healthDamage, level, youmingNow);
         if (source.getDirectEntity() == player) {
@@ -1736,6 +1760,14 @@ public final class BeingTowardDeath {
         }
         if (YoumingWeapons.isWeapon(stack)) {
             addYoumingWeaponTooltip(event);
+            return;
+        }
+        if (ExplosionEquipment.isHammer(stack)) {
+            addExplosionHammerTooltip(event);
+            return;
+        }
+        if (ExplosionEquipment.isCore(stack)) {
+            addExplosionCoreTooltip(event);
             return;
         }
         if (stack.is(PURE_SWORD.get())) {
@@ -2324,6 +2356,66 @@ public final class BeingTowardDeath {
                     formatNumber(BossConfig.YOUMING_BOW_SKILL_COOLDOWN_TICKS / 20.0D))
                     .withStyle(ChatFormatting.GOLD));
         }
+    }
+
+    /** 爆裂重锤：列出武器属性、爆裂伤害类型、被动「冲击扩散」、主动「陨爆」与共鸣「爆裂共振」。 */
+    private static void addExplosionHammerTooltip(ItemTooltipEvent event) {
+        List<Component> tip = event.getToolTip();
+        tip.add(Component.translatable("tooltip.beingtowarddeath.explosion_hammer.base")
+                .withStyle(ChatFormatting.GOLD));
+        tip.add(Component.translatable("tooltip.beingtowarddeath.explosion_hammer.stats",
+                formatNumber(ExplosionEquipment.HAMMER_ATTACK_DAMAGE),
+                formatNumber(ExplosionEquipment.HAMMER_ATTACK_SPEED))
+                .withStyle(ChatFormatting.GRAY));
+        tip.add(Component.translatable("tooltip.beingtowarddeath.explosion_hammer.type")
+                .withStyle(ChatFormatting.GRAY));
+        tip.add(Component.translatable("tooltip.beingtowarddeath.explosion_hammer.passive",
+                formatNumber(BossConfig.EXPLOSION_SHOCKWAVE_RADIUS),
+                percentValue(BossConfig.EXPLOSION_SHOCKWAVE_DAMAGE_RATIO) + "%",
+                formatNumber(ExplosionEquipment.HAMMER_ATTACK_DAMAGE
+                        * BossConfig.EXPLOSION_SHOCKWAVE_DAMAGE_RATIO))
+                .withStyle(ChatFormatting.YELLOW));
+        tip.add(Component.translatable("tooltip.beingtowarddeath.explosion_hammer.active",
+                formatNumber(BossConfig.EXPLOSION_METEOR_MAX_DISTANCE),
+                formatNumber(BossConfig.EXPLOSION_METEOR_RADIUS),
+                formatNumber(ExplosionEquipment.HAMMER_ATTACK_DAMAGE
+                        * BossConfig.EXPLOSION_METEOR_DAMAGE_MULTIPLIER),
+                percentValue(BossConfig.EXPLOSION_METEOR_DAMAGE_MULTIPLIER) + "%",
+                formatNumber(BossConfig.EXPLOSION_METEOR_COOLDOWN_TICKS / 20.0D),
+                formatNumber(BossConfig.EXPLOSION_METEOR_ENERGY_COST))
+                .withStyle(ChatFormatting.YELLOW));
+        tip.add(Component.translatable("tooltip.beingtowarddeath.explosion_hammer.resonance",
+                formatNumber(BossConfig.EXPLOSION_SHOCKWAVE_RADIUS),
+                formatNumber(BossConfig.EXPLOSION_RESONANCE_SHOCKWAVE_RADIUS),
+                percentValue(BossConfig.EXPLOSION_RESONANCE_SHOCKWAVE_DAMAGE_BONUS) + "%")
+                .withStyle(ChatFormatting.YELLOW));
+    }
+
+    /** 爆裂核心：列出饰品栏位、爆炸增伤/减伤、被动「爆裂反震」与共鸣「爆裂共振」。 */
+    private static void addExplosionCoreTooltip(ItemTooltipEvent event) {
+        List<Component> tip = event.getToolTip();
+        tip.add(Component.translatable("tooltip.beingtowarddeath.explosion_core.base")
+                .withStyle(ChatFormatting.GOLD));
+        tip.add(Component.translatable("tooltip.beingtowarddeath.explosion_core.slot")
+                .withStyle(ChatFormatting.GRAY));
+        tip.add(Component.translatable("tooltip.beingtowarddeath.explosion_core.stats",
+                percentValue(BossConfig.EXPLOSION_CORE_DAMAGE_BONUS) + "%",
+                percentValue(BossConfig.EXPLOSION_CORE_DAMAGE_REDUCTION) + "%")
+                .withStyle(ChatFormatting.YELLOW));
+        tip.add(Component.translatable("tooltip.beingtowarddeath.explosion_core.passive",
+                percentValue(BossConfig.EXPLOSION_CORE_RETALIATE_CHANCE) + "%",
+                percentValue(BossConfig.EXPLOSION_RESONANCE_RETALIATE_CHANCE) + "%",
+                formatNumber(BossConfig.EXPLOSION_CORE_RETALIATE_RADIUS),
+                formatNumber(BossConfig.EXPLOSION_CORE_RETALIATE_DAMAGE),
+                formatNumber(BossConfig.EXPLOSION_CORE_RETALIATE_COOLDOWN_TICKS / 20.0D))
+                .withStyle(ChatFormatting.YELLOW));
+        tip.add(Component.translatable("tooltip.beingtowarddeath.explosion_core.resonance",
+                formatNumber(BossConfig.EXPLOSION_SHOCKWAVE_RADIUS),
+                formatNumber(BossConfig.EXPLOSION_RESONANCE_SHOCKWAVE_RADIUS),
+                percentValue(BossConfig.EXPLOSION_RESONANCE_SHOCKWAVE_DAMAGE_BONUS) + "%",
+                percentValue(BossConfig.EXPLOSION_CORE_RETALIATE_CHANCE) + "%",
+                percentValue(BossConfig.EXPLOSION_RESONANCE_RETALIATE_CHANCE) + "%")
+                .withStyle(ChatFormatting.YELLOW));
     }
 
     /** 双生花：仅当玩家同时佩戴纯洁之花与染血之花时，在对应花朵的信息栏中追加说明。 */

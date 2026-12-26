@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": "beingtowarddeath:explosion_crystal",
+    "G": "minecraft:gold_ingot",
+    "D": "minecraft:diamond",
+    "N": "beingtowarddeath:eclipse_ore"
+  },
+  "pattern": [
+    "GEG",
+    "EDE",
+    " NE"
+  ],
+  "result": {
+    "id": "beingtowarddeath:explosion_core",
+    "count": 1
+  }
+}

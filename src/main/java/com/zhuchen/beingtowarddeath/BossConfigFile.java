@@ -1331,6 +1331,78 @@ public final class BossConfigFile {
             final ModConfigSpec.ConfigValue<Integer> youming_bow_skill_cooldown_ticks_value = builder.defineInRange("youming_bow_skill_cooldown_ticks", BossConfig.YOUMING_BOW_SKILL_COOLDOWN_TICKS, 0, 72000);
             APPLY.add(() -> BossConfig.YOUMING_BOW_SKILL_COOLDOWN_TICKS = youming_bow_skill_cooldown_ticks_value.get());
         }
+        {
+            final ModConfigSpec.ConfigValue<Double> explosion_shockwave_radius_value = builder.defineInRange("explosion_shockwave_radius", BossConfig.EXPLOSION_SHOCKWAVE_RADIUS, 0.0D, 32.0D);
+            APPLY.add(() -> BossConfig.EXPLOSION_SHOCKWAVE_RADIUS = explosion_shockwave_radius_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> explosion_resonance_shockwave_radius_value = builder.defineInRange("explosion_resonance_shockwave_radius", BossConfig.EXPLOSION_RESONANCE_SHOCKWAVE_RADIUS, 0.0D, 32.0D);
+            APPLY.add(() -> BossConfig.EXPLOSION_RESONANCE_SHOCKWAVE_RADIUS = explosion_resonance_shockwave_radius_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> explosion_shockwave_damage_ratio_value = builder.defineInRange("explosion_shockwave_damage_ratio", BossConfig.EXPLOSION_SHOCKWAVE_DAMAGE_RATIO, 0.0D, 10.0D);
+            APPLY.add(() -> BossConfig.EXPLOSION_SHOCKWAVE_DAMAGE_RATIO = explosion_shockwave_damage_ratio_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> explosion_resonance_shockwave_damage_bonus_value = builder.defineInRange("explosion_resonance_shockwave_damage_bonus", BossConfig.EXPLOSION_RESONANCE_SHOCKWAVE_DAMAGE_BONUS, 0.0D, 10.0D);
+            APPLY.add(() -> BossConfig.EXPLOSION_RESONANCE_SHOCKWAVE_DAMAGE_BONUS = explosion_resonance_shockwave_damage_bonus_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> explosion_meteor_cooldown_ticks_value = builder.defineInRange("explosion_meteor_cooldown_ticks", BossConfig.EXPLOSION_METEOR_COOLDOWN_TICKS, 0, 72000);
+            APPLY.add(() -> BossConfig.EXPLOSION_METEOR_COOLDOWN_TICKS = explosion_meteor_cooldown_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> explosion_meteor_energy_cost_value = builder.defineInRange("explosion_meteor_energy_cost", BossConfig.EXPLOSION_METEOR_ENERGY_COST, 0.0D, 1000.0D);
+            APPLY.add(() -> BossConfig.EXPLOSION_METEOR_ENERGY_COST = explosion_meteor_energy_cost_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> explosion_meteor_damage_multiplier_value = builder.defineInRange("explosion_meteor_damage_multiplier", BossConfig.EXPLOSION_METEOR_DAMAGE_MULTIPLIER, 0.0D, 100.0D);
+            APPLY.add(() -> BossConfig.EXPLOSION_METEOR_DAMAGE_MULTIPLIER = explosion_meteor_damage_multiplier_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> explosion_meteor_max_distance_value = builder.defineInRange("explosion_meteor_max_distance", BossConfig.EXPLOSION_METEOR_MAX_DISTANCE, 1.0D, 128.0D);
+            APPLY.add(() -> BossConfig.EXPLOSION_METEOR_MAX_DISTANCE = explosion_meteor_max_distance_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> explosion_meteor_radius_value = builder.defineInRange("explosion_meteor_radius", BossConfig.EXPLOSION_METEOR_RADIUS, 0.0D, 32.0D);
+            APPLY.add(() -> BossConfig.EXPLOSION_METEOR_RADIUS = explosion_meteor_radius_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> explosion_meteor_knockback_value = builder.defineInRange("explosion_meteor_knockback", BossConfig.EXPLOSION_METEOR_KNOCKBACK, 0.0D, 10.0D);
+            APPLY.add(() -> BossConfig.EXPLOSION_METEOR_KNOCKBACK = explosion_meteor_knockback_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> explosion_core_damage_bonus_value = builder.defineInRange("explosion_core_damage_bonus", BossConfig.EXPLOSION_CORE_DAMAGE_BONUS, 0.0D, 10.0D);
+            APPLY.add(() -> BossConfig.EXPLOSION_CORE_DAMAGE_BONUS = explosion_core_damage_bonus_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> explosion_core_damage_reduction_value = builder.defineInRange("explosion_core_damage_reduction", BossConfig.EXPLOSION_CORE_DAMAGE_REDUCTION, 0.0D, 1.0D);
+            APPLY.add(() -> BossConfig.EXPLOSION_CORE_DAMAGE_REDUCTION = explosion_core_damage_reduction_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> explosion_core_retaliate_chance_value = builder.defineInRange("explosion_core_retaliate_chance", BossConfig.EXPLOSION_CORE_RETALIATE_CHANCE, 0.0D, 1.0D);
+            APPLY.add(() -> BossConfig.EXPLOSION_CORE_RETALIATE_CHANCE = explosion_core_retaliate_chance_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> explosion_resonance_retaliate_chance_value = builder.defineInRange("explosion_resonance_retaliate_chance", BossConfig.EXPLOSION_RESONANCE_RETALIATE_CHANCE, 0.0D, 1.0D);
+            APPLY.add(() -> BossConfig.EXPLOSION_RESONANCE_RETALIATE_CHANCE = explosion_resonance_retaliate_chance_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Integer> explosion_core_retaliate_cooldown_ticks_value = builder.defineInRange("explosion_core_retaliate_cooldown_ticks", BossConfig.EXPLOSION_CORE_RETALIATE_COOLDOWN_TICKS, 0, 72000);
+            APPLY.add(() -> BossConfig.EXPLOSION_CORE_RETALIATE_COOLDOWN_TICKS = explosion_core_retaliate_cooldown_ticks_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> explosion_core_retaliate_radius_value = builder.defineInRange("explosion_core_retaliate_radius", BossConfig.EXPLOSION_CORE_RETALIATE_RADIUS, 0.0D, 32.0D);
+            APPLY.add(() -> BossConfig.EXPLOSION_CORE_RETALIATE_RADIUS = explosion_core_retaliate_radius_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> explosion_core_retaliate_damage_value = builder.defineInRange("explosion_core_retaliate_damage", BossConfig.EXPLOSION_CORE_RETALIATE_DAMAGE, 0.0D, 100.0D);
+            APPLY.add(() -> BossConfig.EXPLOSION_CORE_RETALIATE_DAMAGE = explosion_core_retaliate_damage_value.get());
+        }
+        {
+            final ModConfigSpec.ConfigValue<Double> explosion_core_retaliate_knockback_value = builder.defineInRange("explosion_core_retaliate_knockback", BossConfig.EXPLOSION_CORE_RETALIATE_KNOCKBACK, 0.0D, 10.0D);
+            APPLY.add(() -> BossConfig.EXPLOSION_CORE_RETALIATE_KNOCKBACK = explosion_core_retaliate_knockback_value.get());
+        }
         return builder.build();
     }
 
@@ -1413,6 +1485,10 @@ public final class BossConfigFile {
                 Math.min(BossConfig.YOUMING_BARRIER_GAIN_PER_SECOND_CAP, 1000.0D));
         BossConfig.YOUMING_ENERGY_MAX = Math.max(1.0D, BossConfig.YOUMING_ENERGY_MAX);
         BossConfig.YOUMING_BARRIER_MAX_ENERGY = Math.max(1.0D, BossConfig.YOUMING_BARRIER_MAX_ENERGY);
+        BossConfig.EXPLOSION_RESONANCE_SHOCKWAVE_RADIUS = Math.max(BossConfig.EXPLOSION_SHOCKWAVE_RADIUS,
+                BossConfig.EXPLOSION_RESONANCE_SHOCKWAVE_RADIUS);
+        BossConfig.EXPLOSION_RESONANCE_RETALIATE_CHANCE = Math.max(BossConfig.EXPLOSION_CORE_RETALIATE_CHANCE,
+                BossConfig.EXPLOSION_RESONANCE_RETALIATE_CHANCE);
         if (BossConfig.FIELD_WEIGHT_ARROW + BossConfig.FIELD_WEIGHT_TIPPED_ARROW
                 + BossConfig.FIELD_WEIGHT_POTION + BossConfig.FIELD_WEIGHT_PROJECTILE <= 0) {
             // 全部为 0 时恢复默认权重，避免场地投掷物随机 nextInt(0) 崩溃。

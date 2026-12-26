@@ -60,7 +60,8 @@ public final class YoumingHud implements GuiLayer {
         }
         renderSense(graphics, minecraft, player, data);
         boolean relevant = data.clampedEnergy() > 0.0D || YoumingArmor.wornPieces(player) > 0
-                || YoumingWeapons.isWeapon(player.getMainHandItem());
+                || YoumingWeapons.isWeapon(player.getMainHandItem())
+                || com.zhuchen.beingtowarddeath.ExplosionEquipment.isHammer(player.getMainHandItem());
         if (relevant) {
             renderStatus(graphics, player, data);
         }
@@ -119,6 +120,14 @@ public final class YoumingHud implements GuiLayer {
             }
             builder.append(Component.translatable("hud.beingtowarddeath.youming_descent_active",
                     format((data.descentUntil - now) / 20.0D)).getString());
+        }
+        if (com.zhuchen.beingtowarddeath.ExplosionEquipment.isHammer(player.getMainHandItem())
+                && data.explosionHammerCooldownUntil > now) {
+            if (!builder.isEmpty()) {
+                builder.append("  ");
+            }
+            builder.append(Component.translatable("hud.beingtowarddeath.explosion_hammer_cooldown",
+                    format((data.explosionHammerCooldownUntil - now) / 20.0D)).getString());
         }
         return builder.toString();
     }

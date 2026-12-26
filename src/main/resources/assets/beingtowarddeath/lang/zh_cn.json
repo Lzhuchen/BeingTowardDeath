@@ -375,5 +375,21 @@
   "hud.beingtowarddeath.youming_sense_boss": "[Boss] %s  %s",
   "hud.beingtowarddeath.youming_sense_shield": "护盾 %s 层",
   "hud.beingtowarddeath.youming_sense_shield_recovering": "护盾恢复中",
-  "hud.beingtowarddeath.youming_sense_shield_none": "护盾未生效"
+  "hud.beingtowarddeath.youming_sense_shield_none": "护盾未生效",
+  "item.beingtowarddeath.explosion_hammer": "爆裂重锤",
+  "item.beingtowarddeath.explosion_core": "爆裂核心",
+  "tooltip.beingtowarddeath.explosion_hammer.base": "爆裂重锤 · 双手重型近战武器",
+  "tooltip.beingtowarddeath.explosion_hammer.stats": "攻击伤害 %s，攻击速度 %s；不可破坏 · 抗火 · 史诗",
+  "tooltip.beingtowarddeath.explosion_hammer.type": "伤害类型：爆裂结晶伤害（爆炸类型）",
+  "tooltip.beingtowarddeath.explosion_hammer.passive": "被动·冲击扩散：有效命中时以目标为中心释放 %s 格冲击波，对范围内其他目标造成武器基础伤害的 %s（%s 点爆裂伤害）；不重复伤害原始目标，不破坏方块，不能再次触发冲击扩散，同一次攻击只产生一次冲击波",
+  "tooltip.beingtowarddeath.explosion_hammer.active": "主动·陨爆（R 键）：以当前瞄准位置为目标（最远 %s 格，不能穿透方块），对 %s 格内有效敌方目标造成 %s 点爆裂伤害（武器基础伤害的 %s）；冷却 %s 秒，消耗 %s 点幽冥值；不破坏方块、不触发冲击扩散，冷却中或幽冥值不足时无法释放",
+  "tooltip.beingtowarddeath.explosion_hammer.resonance": "共鸣·爆裂共振：同时装备爆裂核心时，冲击扩散范围 %s→%s 格、冲击波伤害 +%s；卸下任一件立即失效，不叠加、不重置技能冷却",
+  "tooltip.beingtowarddeath.explosion_core.base": "爆裂核心 · 护符饰品",
+  "tooltip.beingtowarddeath.explosion_core.slot": "佩戴于 Curios 护符栏位（charm），不可重复叠加",
+  "tooltip.beingtowarddeath.explosion_core.stats": "造成爆炸伤害 +%s，受到爆炸伤害 -%s；只影响爆炸类型伤害，与其他爆炸抗性按统一伤害规则处理",
+  "tooltip.beingtowarddeath.explosion_core.passive": "被动·爆裂反震：受到有效近战攻击时 %s 概率（共鸣 %s）以自身为中心释放 %s 格爆裂冲击波，对附近敌对目标造成 %s 点爆裂伤害并轻微击退；冷却 %s 秒；同一次受击只判定一次，不破坏方块，冲击波不会再次触发反震，Boss 不受强制击退",
+  "tooltip.beingtowarddeath.explosion_core.resonance": "共鸣·爆裂共振：同时装备爆裂重锤与爆裂核心时生效：冲击扩散范围 %s→%s 格、冲击波伤害 +%s、爆裂反震概率 %s→%s；任一卸下立即失效，不叠加、不重置主动技能冷却，也不能通过穿脱刷新一次攻击的共鸣效果",
+  "message.beingtowarddeath.explosion_meteor_cast": "陨爆已释放",
+  "message.beingtowarddeath.explosion_meteor_no_target": "瞄准位置过远或没有有效目标",
+  "hud.beingtowarddeath.explosion_hammer_cooldown": "陨爆 %ss"
 }

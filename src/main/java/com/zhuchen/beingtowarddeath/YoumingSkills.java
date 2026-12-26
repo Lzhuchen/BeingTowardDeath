@@ -56,6 +56,10 @@ public final class YoumingSkills {
             return;
         }
         ItemStack main = player.getMainHandItem();
+        if (ExplosionEquipment.isHammer(main)) {
+            ExplosionCombat.useMeteorBurstActive(player, level);
+            return;
+        }
         if (main.is(YoumingWeapons.GREATSWORD.get())) {
             YoumingWeapons.useGreatswordActive(player, level);
             return;

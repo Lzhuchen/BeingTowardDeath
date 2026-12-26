@@ -375,5 +375,21 @@
   "hud.beingtowarddeath.youming_sense_boss": "[Boss] %s  %s",
   "hud.beingtowarddeath.youming_sense_shield": "Shield %s layers",
   "hud.beingtowarddeath.youming_sense_shield_recovering": "Shield recovering",
-  "hud.beingtowarddeath.youming_sense_shield_none": "Shield inactive"
+  "hud.beingtowarddeath.youming_sense_shield_none": "Shield inactive",
+  "item.beingtowarddeath.explosion_hammer": "Explosion Hammer",
+  "item.beingtowarddeath.explosion_core": "Explosion Core",
+  "tooltip.beingtowarddeath.explosion_hammer.base": "Explosion Hammer · Two-handed heavy melee weapon",
+  "tooltip.beingtowarddeath.explosion_hammer.stats": "Attack Damage %s, Attack Speed %s; Unbreakable · Fire Resistant · Epic",
+  "tooltip.beingtowarddeath.explosion_hammer.type": "Damage type: Explosion Crystal Damage (explosion)",
+  "tooltip.beingtowarddeath.explosion_hammer.passive": "Passive · Shock Diffusion: on a valid hit, releases a %s-block shockwave centered on the target, dealing %s of the weapon's base damage (%s explosion damage) to other targets in range; never hits the original target again, never destroys blocks, cannot retrigger Shock Diffusion, and triggers only once per attack",
+  "tooltip.beingtowarddeath.explosion_hammer.active": "Active · Meteor Burst (R key): targets your aimed position (up to %s blocks, cannot pass through blocks); hits valid enemies within %s blocks for %s explosion damage (%s of weapon base damage); %s-second cooldown, costs %s Youming Energy; never destroys blocks or triggers Shock Diffusion, and cannot be cast while on cooldown or with insufficient energy",
+  "tooltip.beingtowarddeath.explosion_hammer.resonance": "Resonance · Explosive Resonance: while also wearing an Explosion Core, Shock Diffusion radius %s→%s blocks and shockwave damage +%s; removed immediately when either item is unequipped, does not stack, and never resets skill cooldowns",
+  "tooltip.beingtowarddeath.explosion_core.base": "Explosion Core · Charm curio",
+  "tooltip.beingtowarddeath.explosion_core.slot": "Equip in the Curios charm slot; bonuses never stack",
+  "tooltip.beingtowarddeath.explosion_core.stats": "Deals +%s explosion damage, takes -%s explosion damage; affects explosion-type damage only and follows the unified damage rules with other explosion resistances",
+  "tooltip.beingtowarddeath.explosion_core.passive": "Passive · Explosive Retaliation: when struck by a valid melee attack, %s chance (%s with resonance) to release a %s-block explosion shockwave centered on yourself, dealing %s explosion damage and light knockback to nearby hostile targets; %s-second cooldown; rolls only once per hit, never destroys blocks, the shockwave cannot retrigger Retaliation, and bosses cannot be forcibly knocked back",
+  "tooltip.beingtowarddeath.explosion_core.resonance": "Resonance · Explosive Resonance: active while wielding an Explosion Hammer and wearing an Explosion Core: Shock Diffusion radius %s→%s blocks, shockwave damage +%s, Explosive Retaliation chance %s→%s; removed immediately when either item is unequipped, does not stack, never resets active skill cooldowns, and cannot refresh a resonance effect for an attack by swapping items",
+  "message.beingtowarddeath.explosion_meteor_cast": "Meteor Burst unleashed",
+  "message.beingtowarddeath.explosion_meteor_no_target": "Aim point is out of range or has no valid target",
+  "hud.beingtowarddeath.explosion_hammer_cooldown": "Meteor %ss"
 }

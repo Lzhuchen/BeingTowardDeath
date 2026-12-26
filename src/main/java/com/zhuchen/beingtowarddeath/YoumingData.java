@@ -53,6 +53,10 @@ public final class YoumingData {
     public final long[] weaponCooldowns = new long[4];
     /** 踏空下次可触发的游戏时间。 */
     public long bootsHoverCooldownUntil;
+    /** 爆裂重锤主动【陨爆】下次可施放的游戏时间。 */
+    public long explosionHammerCooldownUntil;
+    /** 爆裂核心被动【爆裂反震】下次可触发的游戏时间。 */
+    public long explosionCoreRetaliateCooldownUntil;
 
     // ---- 不持久化的临时状态 ----
     /** 当前幽冥壁垒每秒积累窗口（游戏时间 / 20）。 */
@@ -102,7 +106,8 @@ public final class YoumingData {
                         long descentCooldownUntil, long descentUntil,
                         int shadowSprintTicks, long shadowExpireA, long shadowExpireB,
                         long shadowExpireC, List<Long> weaponCooldownsLegacy,
-                        long bootsHoverCooldownUntil) {
+                        long bootsHoverCooldownUntil, long explosionHammerCooldownUntil,
+                        long explosionCoreRetaliateCooldownUntil) {
         this.energy = energy;
         this.barrierEnergy = barrierEnergy;
         this.barrierCooldownUntil = barrierCooldownUntil;
@@ -122,10 +127,43 @@ public final class YoumingData {
             this.weaponCooldowns[i] = value == null ? 0L : value;
         }
         this.bootsHoverCooldownUntil = bootsHoverCooldownUntil;
+        this.explosionHammerCooldownUntil = explosionHammerCooldownUntil;
+        this.explosionCoreRetaliateCooldownUntil = explosionCoreRetaliateCooldownUntil;
     }
 
     private static final Codec<List<Long>> COOLDOWN_LIST_CODEC = Codec.LONG.listOf().xmap(
             list -> list, list -> list);
+
+    /**
+     * 末尾冷却/冷却列表字段组合（踏空冷却、四把武器主动冷却、爆裂重锤主动冷却、爆裂核心反震冷却）。
+     * RecordCodecBuilder 单个 group 最多 16 个字段，因此把这四个字段合并为一个嵌套 MapCodec；
+     * 其键仍平铺在根对象上，与旧存档中的 {@code weapon_cooldowns}、{@code boots_hover_cooldown_until}
+     * 等键完全兼容，新增字段缺失时默认为 0。
+     */
+    private record ExtraCooldowns(List<Long> weaponCooldowns, long bootsHoverCooldownUntil,
+                                  long explosionHammerCooldownUntil,
+                                  long explosionCoreRetaliateCooldownUntil) {
+    }
+
+    private static final MapCodec<ExtraCooldowns> EXTRA_COOLDOWNS_CODEC = RecordCodecBuilder.mapCodec(
+            instance -> instance.group(
+                    COOLDOWN_LIST_CODEC.optionalFieldOf("weapon_cooldowns", List.of()).forGetter(ExtraCooldowns::weaponCooldowns),
+                    Codec.LONG.optionalFieldOf("boots_hover_cooldown_until", 0L)
+                            .forGetter(ExtraCooldowns::bootsHoverCooldownUntil),
+                    Codec.LONG.optionalFieldOf("explosion_hammer_cooldown_until", 0L)
+                            .forGetter(ExtraCooldowns::explosionHammerCooldownUntil),
+                    Codec.LONG.optionalFieldOf("explosion_core_retaliate_cooldown_until", 0L)
+                            .forGetter(ExtraCooldowns::explosionCoreRetaliateCooldownUntil)
+            ).apply(instance, ExtraCooldowns::new));
+
+    /** 把内部 long[] 的武器主动冷却列表转为 List<Long>（codec 编码方向）。 */
+    private static List<Long> weaponCooldownsList(YoumingData data) {
+        List<Long> list = new ArrayList<>(data.weaponCooldowns.length);
+        for (long value : data.weaponCooldowns) {
+            list.add(value);
+        }
+        return list;
+    }
 
     public static final MapCodec<YoumingData> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Codec.DOUBLE.optionalFieldOf("energy", 0.0D).forGetter(d -> d.energy),
@@ -142,16 +180,22 @@ public final class YoumingData {
             Codec.LONG.optionalFieldOf("shadow_expire_a", 0L).forGetter(d -> d.shadowExpireA),
             Codec.LONG.optionalFieldOf("shadow_expire_b", 0L).forGetter(d -> d.shadowExpireB),
             Codec.LONG.optionalFieldOf("shadow_expire_c", 0L).forGetter(d -> d.shadowExpireC),
-            COOLDOWN_LIST_CODEC.optionalFieldOf("weapon_cooldowns", List.of()).forGetter(YoumingData::cooldownList),
-            Codec.LONG.optionalFieldOf("boots_hover_cooldown_until", 0L).forGetter(d -> d.bootsHoverCooldownUntil)
-    ).apply(instance, YoumingData::new));
+            EXTRA_COOLDOWNS_CODEC.forGetter(d -> new ExtraCooldowns(weaponCooldownsList(d),
+                    d.bootsHoverCooldownUntil, d.explosionHammerCooldownUntil,
+                    d.explosionCoreRetaliateCooldownUntil))
+    ).apply(instance, YoumingData::fromCodec));
 
-    private List<Long> cooldownList() {
-        List<Long> list = new ArrayList<>(weaponCooldowns.length);
-        for (long value : weaponCooldowns) {
-            list.add(value);
-        }
-        return list;
+    private static YoumingData fromCodec(double energy, double barrierEnergy, long barrierCooldownUntil,
+                                         long barrierActiveUntil, double barrierPool, long barrierLastCombatTick,
+                                         long lifeDeathCooldownUntil, long lifeDeathUntil,
+                                         long descentCooldownUntil, long descentUntil,
+                                         int shadowSprintTicks, long shadowExpireA, long shadowExpireB,
+                                         long shadowExpireC, ExtraCooldowns extra) {
+        return new YoumingData(energy, barrierEnergy, barrierCooldownUntil, barrierActiveUntil, barrierPool,
+                barrierLastCombatTick, lifeDeathCooldownUntil, lifeDeathUntil, descentCooldownUntil,
+                descentUntil, shadowSprintTicks, shadowExpireA, shadowExpireB, shadowExpireC,
+                extra.weaponCooldowns(), extra.bootsHoverCooldownUntil(),
+                extra.explosionHammerCooldownUntil(), extra.explosionCoreRetaliateCooldownUntil());
     }
 
     public static final StreamCodec<RegistryFriendlyByteBuf, YoumingData> STREAM_CODEC =
@@ -176,6 +220,8 @@ public final class YoumingData {
             buf.writeLong(value);
         }
         buf.writeLong(data.bootsHoverCooldownUntil);
+        buf.writeLong(data.explosionHammerCooldownUntil);
+        buf.writeLong(data.explosionCoreRetaliateCooldownUntil);
         buf.writeVarInt(data.senseTargets.size());
         for (SenseTarget target : data.senseTargets) {
             buf.writeVarInt(target.entityId());
@@ -212,6 +258,8 @@ public final class YoumingData {
             data.weaponCooldowns[i] = buf.readLong();
         }
         data.bootsHoverCooldownUntil = buf.readLong();
+        data.explosionHammerCooldownUntil = buf.readLong();
+        data.explosionCoreRetaliateCooldownUntil = buf.readLong();
         int count = Math.min(64, buf.readVarInt());
         for (int i = 0; i < count; i++) {
             int entityId = buf.readVarInt();

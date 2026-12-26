@@ -677,4 +677,45 @@ public final class BossConfig {
     public static volatile double YOUMING_BOW_TRACKING_TURN = 0.25D;
     /** 幽冥长弓主动技能「幽冥追猎箭」冷却（10 秒）。 */
     public static volatile int YOUMING_BOW_SKILL_COOLDOWN_TICKS = 200;
+
+    // ------------------------------------------------------------------
+    // 爆裂结晶套装（爆裂重锤 / 爆裂核心 / 共鸣「爆裂共振」）
+    // ------------------------------------------------------------------
+
+    /** 爆裂重锤被动「冲击扩散」基础半径（格）。 */
+    public static volatile double EXPLOSION_SHOCKWAVE_RADIUS = 3.0D;
+    /** 共鸣「爆裂共振」生效时的冲击扩散半径（格）。 */
+    public static volatile double EXPLOSION_RESONANCE_SHOCKWAVE_RADIUS = 4.0D;
+    /** 冲击扩散伤害占武器基础伤害（11 点）的比例（40%）。 */
+    public static volatile double EXPLOSION_SHOCKWAVE_DAMAGE_RATIO = 0.40D;
+    /** 共鸣「爆裂共振」对冲击扩散伤害的额外加成（+10%）。 */
+    public static volatile double EXPLOSION_RESONANCE_SHOCKWAVE_DAMAGE_BONUS = 0.10D;
+    /** 爆裂重锤主动「陨爆」冷却（15 秒）。 */
+    public static volatile int EXPLOSION_METEOR_COOLDOWN_TICKS = 300;
+    /** 爆裂重锤主动「陨爆」消耗的幽冥值。 */
+    public static volatile double EXPLOSION_METEOR_ENERGY_COST = 20.0D;
+    /** 爆裂重锤主动「陨爆」伤害倍率（武器基础伤害的 180%）。 */
+    public static volatile double EXPLOSION_METEOR_DAMAGE_MULTIPLIER = 1.80D;
+    /** 爆裂重锤主动「陨爆」最大瞄准距离（格）。 */
+    public static volatile double EXPLOSION_METEOR_MAX_DISTANCE = 24.0D;
+    /** 爆裂重锤主动「陨爆」爆炸半径（格）。 */
+    public static volatile double EXPLOSION_METEOR_RADIUS = 3.5D;
+    /** 爆裂重锤主动「陨爆」对非 Boss 目标的击退强度。 */
+    public static volatile double EXPLOSION_METEOR_KNOCKBACK = 0.4D;
+    /** 爆裂核心佩戴者造成的爆炸类型伤害加成（+10%）。 */
+    public static volatile double EXPLOSION_CORE_DAMAGE_BONUS = 0.10D;
+    /** 爆裂核心佩戴者受到的爆炸类型伤害减免（-25%）。 */
+    public static volatile double EXPLOSION_CORE_DAMAGE_REDUCTION = 0.25D;
+    /** 爆裂核心被动「爆裂反震」触发概率（10%）。 */
+    public static volatile double EXPLOSION_CORE_RETALIATE_CHANCE = 0.10D;
+    /** 共鸣「爆裂共振」生效时的爆裂反震概率（15%）。 */
+    public static volatile double EXPLOSION_RESONANCE_RETALIATE_CHANCE = 0.15D;
+    /** 爆裂核心被动「爆裂反震」冷却（8 秒）。 */
+    public static volatile int EXPLOSION_CORE_RETALIATE_COOLDOWN_TICKS = 160;
+    /** 爆裂核心被动「爆裂反震」冲击波半径（格）。 */
+    public static volatile double EXPLOSION_CORE_RETALIATE_RADIUS = 3.5D;
+    /** 爆裂核心被动「爆裂反震」伤害（爆裂类型，核心增伤前的基础值）。 */
+    public static volatile double EXPLOSION_CORE_RETALIATE_DAMAGE = 4.0D;
+    /** 爆裂核心被动「爆裂反震」对非 Boss 目标的轻微击退强度。 */
+    public static volatile double EXPLOSION_CORE_RETALIATE_KNOCKBACK = 0.4D;
 }
