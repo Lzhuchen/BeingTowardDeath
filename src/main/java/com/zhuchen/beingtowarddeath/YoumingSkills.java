@@ -157,10 +157,12 @@ public final class YoumingSkills {
         double radiusSq = radius * radius;
         AABB area = caster.getBoundingBox().inflate(radius);
         int amplifier = Math.max(0, (int) Math.round(slow / 0.15D) - 1);
+        // 友方过滤与近战技能保持一致：不减速队友/友方生物，且始终排除玩家与 Boss。
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, area,
                 candidate -> candidate.isAlive() && candidate instanceof Enemy
                         && !(candidate instanceof Player)
                         && !isBossEntity(candidate)
+                        && !RedRoseItem.isFriendly(caster, candidate)
                         && candidate.distanceToSqr(caster) <= radiusSq)) {
             target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 12, amplifier,
                     true, false, true), caster);
@@ -260,10 +262,12 @@ public final class YoumingSkills {
         double radiusSq = radius * radius;
         AABB area = player.getBoundingBox().inflate(radius);
         DamageSource source = BeingTowardDeath.source(level, DamageTypes.MAGIC, player);
+        // 友方（队友、自己驯服的宠物、非敌对生物）不被冲击波误伤；非盟友玩家按 PvP 规则仍受 4 点伤害。
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, area,
                 candidate -> candidate != player && candidate.isAlive()
                         && !(candidate instanceof Player other && other.isSpectator())
                         && (candidate instanceof Enemy || candidate instanceof Player || isBossEntity(candidate))
+                        && (!RedRoseItem.isFriendly(player, candidate) || isBossEntity(candidate))
                         && candidate.distanceToSqr(player) <= radiusSq)) {
             boolean special = isSpecialTarget(target);
             double amount = special

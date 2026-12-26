@@ -294,6 +294,10 @@ public final class BossConfigFile {
             APPLY.add(() -> BossConfig.ELITE_SPECIAL_ATTACK_CHANCE = elite_special_attack_chance_value.get());
         }
         {
+            final ModConfigSpec.ConfigValue<Double> elite_crystal_drop_chance_value = builder.defineInRange("elite_crystal_drop_chance", BossConfig.ELITE_CRYSTAL_DROP_CHANCE, 0.0D, 1.0D);
+            APPLY.add(() -> BossConfig.ELITE_CRYSTAL_DROP_CHANCE = elite_crystal_drop_chance_value.get());
+        }
+        {
             final ModConfigSpec.ConfigValue<Double> elite_white_attack_speed_multiplier_value = builder.defineInRange("elite_white_attack_speed_multiplier", (double) BossConfig.ELITE_WHITE_ATTACK_SPEED_MULTIPLIER, 0.1D, 10.0D);
             APPLY.add(() -> BossConfig.ELITE_WHITE_ATTACK_SPEED_MULTIPLIER = elite_white_attack_speed_multiplier_value.get().floatValue());
         }

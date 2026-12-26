@@ -488,6 +488,10 @@ public final class EliteMonster {
         if (data == null) {
             return;
         }
+        double chance = BossConfig.ELITE_CRYSTAL_DROP_CHANCE;
+        if (chance <= 0.0D || (chance < 1.0D && mob.getRandom().nextDouble() >= chance)) {
+            return;
+        }
         mob.spawnAtLocation(level, new ItemStack(crystalFor(data.primary())));
     }
 

@@ -140,6 +140,14 @@ public final class ClientSetup {
         YoumingArmorModels.register(event);
     }
 
+    /** 资源重载时刷新幽冥盔甲 3D 模型缓存（支持 F3+T 与资源包覆盖）。 */
+    public static void onAddClientReloadListeners(
+            net.neoforged.neoforge.client.event.AddClientReloadListenersEvent event) {
+        event.addListener(
+                Identifier.fromNamespaceAndPath(BeingTowardDeath.MOD_ID, "youming_armor_models"),
+                YoumingArmorModels.reloadListener());
+    }
+
     /**
      * 槐树叶在「幽冥河滩」群系中使用群系植被颜色（灰白滤镜），其它群系保持原贴图颜色。
      */

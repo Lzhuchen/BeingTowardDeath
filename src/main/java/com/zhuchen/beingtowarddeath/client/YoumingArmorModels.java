@@ -31,10 +31,15 @@ public final class YoumingArmorModels {
     private static final Logger LOGGER = LoggerFactory.getLogger(BeingTowardDeath.MOD_ID + "/youming_armor");
     private static final String[] PIECES = {"helmet", "chestplate", "leggings", "boots"};
 
-    /** 首次使用时加载；加载失败也缓存空结果，避免每帧重试。 */
-    private static Map<String, YoumingArmorModel> models;
+    /** 首次使用时加载；加载失败也缓存空结果，避免每帧重试。重载资源包时清空。 */
+    private static volatile Map<String, YoumingArmorModel> models;
 
     private YoumingArmorModels() {
+    }
+
+    /** 资源重载（F3+T / 资源包切换）时清空缓存，使覆盖的模型 JSON 立即生效。 */
+    public static net.minecraft.server.packs.resources.ResourceManagerReloadListener reloadListener() {
+        return resourceManager -> models = null;
     }
 
     /** 在客户端扩展注册事件里为四件幽冥盔甲注册模型与贴图。 */

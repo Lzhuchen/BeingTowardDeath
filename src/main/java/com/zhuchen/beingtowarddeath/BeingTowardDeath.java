@@ -566,6 +566,7 @@ public final class BeingTowardDeath {
             modBus.addListener(com.zhuchen.beingtowarddeath.client.ClientSetup::onClientSetup);
             modBus.addListener(com.zhuchen.beingtowarddeath.client.ClientSetup::onRegisterScreens);
             modBus.addListener(com.zhuchen.beingtowarddeath.client.ClientSetup::onRegisterClientExtensions);
+        modBus.addListener(com.zhuchen.beingtowarddeath.client.ClientSetup::onAddClientReloadListeners);
             modBus.addListener(com.zhuchen.beingtowarddeath.client.ClientSetup::onRegisterLayerDefinitions);
             modBus.addListener(com.zhuchen.beingtowarddeath.client.ClientSetup::onRegisterEntityRenderers);
             modBus.addListener(com.zhuchen.beingtowarddeath.client.ClientSetup::onRegisterFluidModels);
